@@ -20,7 +20,7 @@ Dependency direction is inward. `ui` may call `services` and read `domain` types
 
 ## 2. Routing
 
-Hash routing (`#/farmers/amina`) so GitHub Pages can host the app without a 404 rewrite. The production asset base is `/Chams/`. Development uses `/` so local URLs stay short.
+Hash routing (`#/farmers/amina`) so GitHub Pages can host the app without a 404 rewrite. GitHub Pages builds use the `/Chams/` asset base; Vercel builds use `/` for its root deployment URL. Development also uses `/`.
 
 | Hash                    | Screen                    |
 | ----------------------- | ------------------------- |

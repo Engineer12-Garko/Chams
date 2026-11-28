@@ -20,7 +20,7 @@ npm run build
 npm run preview
 ```
 
-The preview is served under `/Chams/`, the same base path as GitHub Pages.
+The preview is served under `/Chams/`, the same base path as GitHub Pages. Vercel builds use `/` so assets load from the root deployment URL.
 
 ## Demo
 

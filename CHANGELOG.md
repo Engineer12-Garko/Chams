@@ -14,6 +14,7 @@ All notable changes to Charms are recorded here. The format is based on Keep a C
 
 ### Fixed
 
+- Production asset paths now match the GitHub Pages subpath or Vercel root deployment.
 - Production CSP no longer blocks screen layout styles; inline style attributes are replaced with stylesheet classes.
 - Demo reset leaves the saved document in place when the browser refuses the wipe, instead of showing an empty session that comes back on reload.
 - Upload names keep only the file name, with control characters removed.

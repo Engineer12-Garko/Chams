@@ -33,7 +33,7 @@ function productionCsp(): Plugin {
 }
 
 export default defineConfig(({ mode }) => ({
-  base: mode === 'production' ? '/Chams/' : '/',
+  base: mode === 'production' && process.env.VERCEL !== '1' ? '/Chams/' : '/',
   plugins: [react(), productionCsp()],
   test: {
     environment: 'jsdom',

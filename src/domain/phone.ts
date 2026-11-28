@@ -4,6 +4,17 @@ import { sanitizeText } from './sanitize';
 /** Nigerian mobile numbers, stored as E.164 (`+234` and 10 digits). */
 const LOCAL = /^(\+234|234|0)(\d{10})$/;
 
+/**
+ * Reserved fictional number for seeded demo farms. It must stay obviously fake
+ * so Call / WhatsApp never dial a real person from catalogue seed data.
+ */
+export const DEMO_SEED_PHONE = '+2348000000000';
+
+/** Seed profiles must not open live tel / WhatsApp targets. */
+export function allowsOutboundContact(source: 'seed' | 'demo'): boolean {
+  return source === 'demo';
+}
+
 export function normalizePhone(input: string): string | null {
   const compact = sanitizeText(input, 20).replace(/[\s-]/g, '');
   const match = LOCAL.exec(compact);

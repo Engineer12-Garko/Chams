@@ -13,7 +13,7 @@ export const SEED_FARMERS: readonly CatalogueFarmer[] = [
     about:
       'Tomatoes and maize grown in Katsina. The cool-season crop is supplied to local restaurants.',
     produce: ['Tomatoes', 'Maize'],
-    phone: '+234 913 646 3874',
+    phone: '+234 800 000 0000',
     initials: 'BH',
     documents: ['National ID', 'Farm registration'],
     source: 'seed',

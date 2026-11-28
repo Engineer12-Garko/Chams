@@ -191,6 +191,8 @@ describe('farmer review and catalogue', () => {
     expect(view?.photos).toEqual(['data:image/jpeg,abc']);
     expect(view?.status).toBe('verified');
     expect(viewProfile(approved, 'Billyaminu')?.status).toBe('verified');
+    expect(viewProfile(approved, 'Billyaminu')?.phone.replace(/\s/g, '')).toBe('+2348000000000');
+    expect(viewProfile(approved, 'Billyaminu')?.source).toBe('seed');
     expect(viewProfile(approved, 'nope')).toBeUndefined();
     expect(viewProfile(approved, 'demo:missing')).toBeUndefined();
     expect(catalogue(emptySnapshot())).toHaveLength(1);

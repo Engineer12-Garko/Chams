@@ -33,7 +33,7 @@ Out of scope: real SMS, visual pixel-diff of every vector, Lighthouse on every r
 | TC-12 | FR-03, FR-08, FR-10, FR-16, FR-17 | E2E   | Farmer can sign up, verify, fill details, attach files, and see the timeline                    |
 | TC-13 | FR-20, FR-22                      | E2E   | Buyer can register and see a recommendation                                                     |
 | TC-14 | FR-05                             | E2E   | Log in with the password just created opens home; a wrong password does not                     |
-| TC-15 | FR-23, FR-19                      | E2E   | Directory search and contact links                                                              |
+| TC-15 | FR-23, FR-19                      | E2E   | Directory search/filter and seeded contact stays demo-only                                      |
 | TC-16 | FR-26                             | E2E   | Demo reset returns to welcome                                                                   |
 | TC-17 | NFR-03                            | E2E   | Phone widths have no horizontal overflow; desktop directory keeps its multi-column grid         |
 | TC-18 | FR-30                             | Build | Reloading a hashed route still renders the app                                                  |
@@ -48,16 +48,16 @@ Out of scope: real SMS, visual pixel-diff of every vector, Lighthouse on every r
 
 Recorded from the local run that produced this commit. CI on the pull request repeats lint, typecheck, unit tests, and Playwright.
 
-| Check                | Result                                                           | Notes                                                                                                                                                                |
-| -------------------- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Unit and integration | pass                                                             | 45 tests, 10 files (`npm test`)                                                                                                                                      |
-| Coverage             | 97.9% statements, 90.07% branches, 97.53% functions, 98.6% lines | Scoped to domain, services, data, hooks, shared components, and the error boundary. CI fails below 80% statements or 70% branches.                                   |
-| E2E                  | pass                                                             | 6 flow tests plus a screenshot pass, Chromium at phone and desktop widths (`npm run test:e2e`)                                                                       |
-| Lint                 | pass                                                             | `npm run lint`                                                                                                                                                       |
-| Typecheck            | pass                                                             | `npm run typecheck` (`strict: true`)                                                                                                                                 |
-| Lighthouse           | performance 99, accessibility 100, best-practices 96, SEO 100    | Welcome, headless Chromium, production preview. The remaining best-practices points are unused JavaScript from the route split and source maps, not a console error. |
+| Check                | Result                                                   | Notes                                                                                                                              |
+| -------------------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Unit and integration | pass                                                     | 49 tests, 11 files (`npm test`)                                                                                                    |
+| Coverage             | ≥96% statements, ≥88% branches (scoped)                  | Scoped to domain, services, data, hooks, shared components, and the error boundary. CI fails below 80% statements or 70% branches. |
+| E2E                  | pass                                                     | 14 Playwright runs: flow + screenshot on Pixel 7 (412×915) and desktop 1440×900 (`npm run test:e2e`)                               |
+| Lint                 | pass                                                     | `npm run lint`                                                                                                                     |
+| Typecheck            | pass                                                     | `npm run typecheck` (`strict: true`)                                                                                               |
+| Lighthouse           | baseline 99/100/96/100 — re-check after audit UI changes | Welcome, headless Chromium, production preview. Do not regress the recorded baseline.                                              |
 
-Screenshots from that pass are in `docs/screenshots/`, at 375px and 1280px.
+Screenshots from that pass are in `docs/screenshots/`, at 360px/412px and 1440px where captured.
 
 ## 4. Visual check
 

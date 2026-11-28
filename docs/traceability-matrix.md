@@ -20,7 +20,7 @@
 | FR-16       | US-05        | `services/farmer-service.ts`                                                 | TC-06, TC-12                    |
 | FR-17       | US-05, US-06 | `SubmittedScreen.tsx`                                                        | TC-12                           |
 | FR-18       | US-06, US-10 | `ProfileScreen.tsx`                                                          | TC-15                           |
-| FR-19       | US-10        | `ContactScreen.tsx`, `domain/phone.ts`                                       | TC-15                           |
+| FR-19       | US-10        | `ContactScreen.tsx`, `domain/phone.ts` (seed demo-only)                      | TC-15                           |
 | FR-20       | US-08        | `BuyerDetailsScreen.tsx`                                                     | TC-13                           |
 | FR-21       | US-08        | `domain/produce.ts`                                                          | TC-13                           |
 | FR-22       | US-09        | `services/catalog-service.ts`, `BuyerHomeScreen.tsx`                         | TC-08, TC-13                    |

@@ -61,7 +61,7 @@ Zod schemas in `src/domain/schemas.ts` are the only definition of a valid phone,
 
 ## 5. Design tokens
 
-CSS variables in `src/ui/styles/global.css` copy the decoded paints, type scale, radii, and the 21px inset. The phone layout is `min(100%, 412px)`; desktop breakpoints expand it into a centered workspace with responsive content grids. A fake status time (`9:41`) is rendered on phone layouts because it is part of every frame; it is `aria-hidden` so it is not announced as the real time.
+CSS variables in `src/ui/styles/global.css` copy the decoded paints, type scale, radii, and the 21px inset. The phone layout is `min(100%, 412px)`; from 640px the shell expands into a centered workspace, and at 768px+ directories and dashboards use responsive grids. Safe-area insets pad the column on notched devices. A fake status time (`9:41`) is rendered on phone layouts because it is part of every frame; it is `aria-hidden` so it is not announced as the real time. Seeded contact numbers are fictional and never open live `tel:` / `wa.me` links.
 
 DM Sans is self-hosted with `@fontsource/dm-sans` so the production Content-Security-Policy does not need a font host.
 

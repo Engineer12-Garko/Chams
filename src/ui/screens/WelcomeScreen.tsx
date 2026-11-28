@@ -4,7 +4,7 @@ import { Chevron, Mark } from '../components/Icons';
 
 export function WelcomeScreen() {
   return (
-    <main id="main" className="column welcome-page" data-testid="app-column">
+    <main id="main" className="column welcome-page" data-testid="app-column" tabIndex={-1}>
       <section className="hero" aria-label="Charms">
         <div className="status light" aria-hidden="true">
           9:41
@@ -59,6 +59,9 @@ export function WelcomeScreen() {
         </div>
       </div>
       <div className="column-footer">
+        <p className="text-link">
+          <Link to="/farmers">Browse farmers</Link>
+        </p>
         <p className="text-link">
           Already have an account? <Link to="/login">Log in</Link>
         </p>

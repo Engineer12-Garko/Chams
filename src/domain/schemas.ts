@@ -66,6 +66,7 @@ export const farmerDetailsSchema = z.object({
     .max(120)
     .transform((value) => value.trim().toLowerCase()),
   farmName: trimmed(80, 'Enter your farm name.'),
+  location: trimmed(160, 'Enter your farm address.'),
   about: z
     .string()
     .refine((value) => sanitizeMultiline(value, 4000).length > 0, {
@@ -108,7 +109,11 @@ const mediaSchema = z.object({
   fileName: z.string().max(120),
   mediaType: z.string().max(80),
   byteSize: z.number().int().nonnegative(),
-  previewUrl: z.string().max(600_000).optional(),
+  previewUrl: z
+    .string()
+    .max(600_000)
+    .optional()
+    .transform((value) => (value && value.startsWith('data:image/') ? value : undefined)),
   durationSeconds: z.number().positive().max(60).optional(),
 });
 

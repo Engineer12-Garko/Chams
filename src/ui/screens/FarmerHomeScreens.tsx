@@ -4,7 +4,7 @@ import { CheckIcon } from '../components/Icons';
 import { Screen } from '../components/Screen';
 import { statusLabel } from '../../domain/verification';
 import { useSession } from '../../hooks/useSession';
-import { Button } from '../components/Button';
+import { buttonClassName } from '../components/Button';
 
 export function SubmittedScreen() {
   const { ready, account, farmer } = useSession();
@@ -63,11 +63,11 @@ export function SubmittedScreen() {
       </ol>
       <p className="note">We will text you when your profile is approved.</p>
       <div className="column-footer flush">
-        <Link to={`/farmers/demo:${account.id}`}>
-          <Button>Preview my profile</Button>
+        <Link className={buttonClassName()} to={`/farmers/demo:${account.id}`}>
+          Preview my profile
         </Link>
-        <Link to="/farmer/home">
-          <Button variant="secondary">Back to home</Button>
+        <Link className={buttonClassName('secondary')} to="/farmer/home">
+          Back to home
         </Link>
       </div>
     </Screen>
@@ -105,16 +105,16 @@ export function FarmerHomeScreen() {
         ))}
       </div>
       <div className="column-footer flush">
-        <Link to={`/farmers/demo:${account.id}`}>
-          <Button>Preview my profile</Button>
+        <Link className={buttonClassName()} to={`/farmers/demo:${account.id}`}>
+          Preview my profile
         </Link>
         {farmer.status === 'documents' || farmer.status === 'rejected' ? (
-          <Link to="/farmer/documents">
-            <Button variant="secondary">Update documents</Button>
+          <Link className={buttonClassName('secondary')} to="/farmer/documents">
+            Update documents
           </Link>
         ) : null}
-        <Link to="/farmers">
-          <Button variant="secondary">Browse farmers</Button>
+        <Link className={buttonClassName('secondary')} to="/farmers">
+          Browse farmers
         </Link>
       </div>
       <div className="tool-row">

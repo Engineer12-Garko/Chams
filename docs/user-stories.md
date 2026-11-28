@@ -35,11 +35,12 @@ As a farmer, I want to type the 6-digit code, so my number is confirmed before I
 
 ### US-04 Describe my farm
 
-As a farmer, I want to record who I am and what I grow, so buyers see a real profile.
+As a farmer, I want to record who I am, where my farm is, and what I grow, so buyers see a real profile.
 
 **FR-10, FR-11, FR-12**
 
 - Given farmer details, when I submit an empty form, then each required field explains what is missing.
+- Given I leave farm address empty and submit, then I see an error on the address field and stay on the page.
 - Given I write more than 300 characters in “About your farm”, when I leave the field, then the extra characters are not accepted.
 - Given I select Tomatoes and Pepper and fill the required fields, when I press Continue, then document upload opens.
 
@@ -97,8 +98,8 @@ As a buyer, I want to reach a farmer on WhatsApp or by phone, so I can ask about
 
 **FR-18, FR-19**
 
-- Given Billy Haruna’s profile, when I press “Contact farmer”, then I can open WhatsApp and a `tel:` link for his number.
-- Given those links, when I inspect them, then the host is `wa.me` or the `tel` scheme, and a new tab is marked `noopener`.
+- Given Billy Haruna’s seeded profile, when I press “Contact farmer”, then I see a demo-only notice, the fictional `+234 800 000 0000` number, and WhatsApp / Call stay disabled so the demo never dials a stranger.
+- Given a verified demo farm the visitor created, when I open contact, then WhatsApp and Call use `wa.me` / `tel:` built from that farm’s digits, and a new tab is marked `noopener`.
 
 ## Reviewer
 

@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
 import { assertFileAllowed } from './files';
-import { contactLinks, formatPhone, normalizePhone } from './phone';
+import {
+  DEMO_SEED_PHONE,
+  allowsOutboundContact,
+  contactLinks,
+  formatPhone,
+  normalizePhone,
+} from './phone';
 import { digestPassword } from './password';
 import { buyerDetailsSchema, farmerDetailsSchema, phoneField, signUpSchema } from './schemas';
 import { sanitizeText } from './sanitize';
@@ -12,6 +18,7 @@ const farmer = {
   phone: '+234 803 111 2233',
   email: 'amina@yusuf.farm',
   farmName: 'Yusuf Family Farm',
+  location: 'Ungwan Rimi, Kaduna',
   about: 'Tomatoes and pepper in Kaduna.',
   produce: ['Tomatoes'],
   note: '',
@@ -28,6 +35,12 @@ describe('phone and text', () => {
     const links = contactLinks('+234 803 111 2233', 'Hello');
     expect(links.whatsapp.startsWith('https://wa.me/2348031112233')).toBe(true);
     expect(links.tel).toBe('tel:+2348031112233');
+  });
+
+  it('reserves a fictional demo number and blocks outbound contact for seed farms', () => {
+    expect(DEMO_SEED_PHONE).toBe('+2348000000000');
+    expect(allowsOutboundContact('seed')).toBe(false);
+    expect(allowsOutboundContact('demo')).toBe(true);
   });
 
   it('strips control characters', () => {
@@ -49,8 +62,9 @@ describe('forms', () => {
     expect(about.success).toBe(false);
   });
 
-  it('requires produce and matching passwords', () => {
+  it('requires produce, a farm address, and matching passwords', () => {
     expect(farmerDetailsSchema.safeParse({ ...farmer, produce: [] }).success).toBe(false);
+    expect(farmerDetailsSchema.safeParse({ ...farmer, location: '  ' }).success).toBe(false);
     const mismatch = signUpSchema.safeParse({
       role: 'buyer',
       phone: '+2348000000000',

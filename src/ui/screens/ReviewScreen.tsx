@@ -1,26 +1,31 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 import { AppError } from '../../domain/errors';
 import { statusLabel } from '../../domain/verification';
+import { useBackNavigation } from '../../hooks/useBackNavigation';
 import { useSession } from '../../hooks/useSession';
 import { Button } from '../components/Button';
 import { Screen } from '../components/Screen';
 import { FieldError } from '../components/TextField';
 
+const DEFAULT_REASON = 'The land document is hard to read. Please upload a clearer photo.';
+
 export function ReviewScreen() {
-  const navigate = useNavigate();
+  const back = useBackNavigation('/');
   const { snapshot, review } = useSession();
-  const [reason, setReason] = useState(
-    'The land document is hard to read. Please upload a clearer photo.',
-  );
+  const [reasons, setReasons] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
   const queue = snapshot.farmers.filter(
     (farmer) => farmer.status === 'in_review' || farmer.status === 'rejected',
   );
 
+  function reasonFor(accountId: string): string {
+    return reasons[accountId] ?? DEFAULT_REASON;
+  }
+
   return (
-    <Screen className="review-screen" title="Reviewer desk" onBack={() => navigate(-1)}>
+    <Screen className="review-screen" title="Reviewer desk" onBack={back}>
       <div className="lede">
         <h2>Farms waiting</h2>
         <p>
@@ -59,13 +64,21 @@ export function ReviewScreen() {
               </Button>
               <label className="field">
                 <span>Reason if you reject</span>
-                <textarea value={reason} onChange={(event) => setReason(event.target.value)} />
+                <textarea
+                  value={reasonFor(farmer.accountId)}
+                  onChange={(event) =>
+                    setReasons((current) => ({
+                      ...current,
+                      [farmer.accountId]: event.target.value,
+                    }))
+                  }
+                />
               </label>
               <Button
                 variant="secondary"
                 onClick={() => {
                   try {
-                    review(farmer.accountId, 'rejected', reason);
+                    review(farmer.accountId, 'rejected', reasonFor(farmer.accountId));
                     setError(null);
                   } catch (caught) {
                     setError(caught instanceof AppError ? caught.message : 'Could not reject.');

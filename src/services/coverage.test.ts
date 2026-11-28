@@ -29,6 +29,7 @@ const farmerInput = {
   phone: '+2348030001111',
   email: 'amina@yusuf.farm',
   farmName: 'Yusuf Family Farm',
+  location: 'Ungwan Rimi, Kaduna',
   about: 'Tomatoes in Kaduna.',
   produce: ['Tomatoes', 'Pepper'],
   note: 'Call in the morning.',
@@ -191,6 +192,8 @@ describe('farmer review and catalogue', () => {
     expect(view?.photos).toEqual(['data:image/jpeg,abc']);
     expect(view?.status).toBe('verified');
     expect(viewProfile(approved, 'Billyaminu')?.status).toBe('verified');
+    expect(viewProfile(approved, 'Billyaminu')?.phone.replace(/\s/g, '')).toBe('+2348000000000');
+    expect(viewProfile(approved, 'Billyaminu')?.source).toBe('seed');
     expect(viewProfile(approved, 'nope')).toBeUndefined();
     expect(viewProfile(approved, 'demo:missing')).toBeUndefined();
     expect(catalogue(emptySnapshot())).toHaveLength(1);

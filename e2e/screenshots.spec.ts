@@ -20,8 +20,8 @@ async function join(page: Page, role: 'farmer' | 'buyer', phone: string): Promis
 
 test('capture the designed screens', async ({ page }) => {
   await mkdir('docs/screenshots', { recursive: true });
-  for (const width of [375, 1280]) {
-    await page.setViewportSize({ width, height: width === 375 ? 812 : 900 });
+  for (const width of [360, 1440]) {
+    await page.setViewportSize({ width, height: width === 360 ? 800 : 900 });
     await page.goto('/Chams/#/');
     await expect(page.getByRole('heading', { name: /Fresh from the farm/ })).toBeVisible();
     await shot(page, 'welcome', width);
@@ -31,7 +31,7 @@ test('capture the designed screens', async ({ page }) => {
     await page.goto('/Chams/#/signup');
     await expect(page.getByRole('heading', { name: 'Create your account' })).toBeVisible();
     await shot(page, 'signup', width);
-    await join(page, 'farmer', width === 375 ? '08031110021' : '08031110022');
+    await join(page, 'farmer', width === 360 ? '08031110021' : '08031110022');
     await shot(page, 'verify', width);
     for (const digit of ['1', '2', '3', '4', '5', '6']) {
       await page.getByLabel(`Digit ${digit}`).fill(digit);
@@ -44,6 +44,7 @@ test('capture the designed screens', async ({ page }) => {
     await page.getByLabel('Full name').fill('Amina Yusuf');
     await page.getByLabel('Email address').fill('amina@yusuf.farm');
     await page.getByLabel('Farm name').fill('Yusuf Family Farm');
+    await page.getByLabel('Farm address').fill('Ungwan Rimi, Kaduna');
     await page.getByLabel('About your farm').fill('Tomatoes and pepper in Kaduna.');
     await page.getByRole('button', { name: 'Continue' }).click();
     await expect(page.getByRole('heading', { name: 'Upload your documents' })).toBeVisible();
@@ -75,7 +76,7 @@ test('capture the designed screens', async ({ page }) => {
     await page.goto('/Chams/#/farmer/home');
     await shot(page, 'farmer-home', width);
     await page.evaluate(() => localStorage.clear());
-    await join(page, 'buyer', width === 375 ? '08032220021' : '08032220022');
+    await join(page, 'buyer', width === 360 ? '08032220021' : '08032220022');
     for (const digit of ['1', '2', '3', '4', '5', '6']) {
       await page.getByLabel(`Digit ${digit}`).fill(digit);
     }
@@ -87,7 +88,7 @@ test('capture the designed screens', async ({ page }) => {
     await page.getByLabel('Home address').fill('12 Market Road, Enugu');
     await page.getByRole('button', { name: 'Create buyer account' }).click();
     await shot(page, 'buyer-home', width);
-    if (width === 1280) {
+    if (width === 1440) {
       const box = await page.getByTestId('app-column').boundingBox();
       expect(box?.width ?? 0).toBeGreaterThan(700);
       expect(box?.width ?? 0).toBeLessThanOrEqual(1200);

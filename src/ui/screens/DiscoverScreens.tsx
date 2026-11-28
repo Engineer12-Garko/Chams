@@ -1,22 +1,31 @@
 import { useMemo, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 
-import { contactLinks, formatPhone } from '../../domain/phone';
+import { FARMER_PRODUCE } from '../../domain/produce';
+import { allowsOutboundContact, contactLinks, formatPhone } from '../../domain/phone';
 import { sanitizeText } from '../../domain/sanitize';
 import { statusLabel } from '../../domain/verification';
+import { useBackNavigation } from '../../hooks/useBackNavigation';
 import { useSession } from '../../hooks/useSession';
 import { searchFarmers, viewProfile } from '../../services/catalog-service';
-import { Button } from '../components/Button';
+import { Button, buttonClassName } from '../components/Button';
+import { Chip } from '../components/Chip';
 import { BackIcon, Chevron, PlayIcon } from '../components/Icons';
 import { Screen } from '../components/Screen';
 
 export function DirectoryScreen() {
-  const navigate = useNavigate();
+  const back = useBackNavigation('/');
   const { snapshot } = useSession();
   const [query, setQuery] = useState('');
-  const farms = useMemo(() => searchFarmers(snapshot, query), [query, snapshot]);
+  const [crop, setCrop] = useState<string | null>(null);
+  const farms = useMemo(() => {
+    const searched = searchFarmers(snapshot, query);
+    if (!crop) return searched;
+    const needle = crop.toLowerCase();
+    return searched.filter((farm) => farm.produce.some((item) => item.toLowerCase() === needle));
+  }, [crop, query, snapshot]);
   return (
-    <Screen className="directory-screen" title="Farmers" onBack={() => navigate(-1)}>
+    <Screen className="directory-screen" title="Farmers" onBack={back}>
       <div className="lede">
         <h2>Find a farmer</h2>
         <p>Search by name, town, or what they sell.</p>
@@ -28,6 +37,16 @@ export function DirectoryScreen() {
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />
+      </div>
+      <div className="chips" role="group" aria-label="Filter by crop">
+        {FARMER_PRODUCE.map((item) => (
+          <Chip
+            key={item}
+            label={item}
+            pressed={crop === item}
+            onToggle={() => setCrop((current) => (current === item ? null : item))}
+          />
+        ))}
       </div>
       {farms.length === 0 ? (
         <p className="empty">No farmers match that search. Try a crop or a state.</p>
@@ -50,13 +69,13 @@ export function DirectoryScreen() {
 }
 
 export function ProfileScreen() {
-  const navigate = useNavigate();
+  const back = useBackNavigation('/farmers');
   const { id } = useParams();
   const { snapshot } = useSession();
   const profile = id ? viewProfile(snapshot, id) : undefined;
   if (!profile) {
     return (
-      <Screen title="Farmer" onBack={() => navigate('/farmers')}>
+      <Screen title="Farmer" onBack={back}>
         <div className="lede">
           <h2>That farm is not listed</h2>
           <p>It may still be in review, or the link is out of date.</p>
@@ -70,18 +89,13 @@ export function ProfileScreen() {
   const verified = profile.status === 'verified';
   const tiles = profile.photos.length > 0 ? profile.photos : ['', '', ''];
   return (
-    <main id="main" className="column profile-page" data-testid="app-column">
+    <main id="main" className="column profile-page" data-testid="app-column" tabIndex={-1}>
       <header className="profile-head">
         <div className="status light" aria-hidden="true">
           9:41
         </div>
         <div className="topbar">
-          <button
-            type="button"
-            className="icon-button light"
-            onClick={() => navigate(-1)}
-            aria-label="Back"
-          >
+          <button type="button" className="icon-button light" onClick={back} aria-label="Back">
             <BackIcon />
           </button>
           <span />
@@ -99,6 +113,7 @@ export function ProfileScreen() {
       </header>
       <div className="column-body profile-body">
         <h3>{profile.farmName}</h3>
+        <p className="about">{profile.location}</p>
         <p className="about">{profile.about}</p>
         {profile.rejectionReason ? <p className="banner">{profile.rejectionReason}</p> : null}
         <h3>What I sell</h3>
@@ -139,8 +154,8 @@ export function ProfileScreen() {
           </p>
         ))}
         <div className="column-footer flush">
-          <Link to={`/farmers/${profile.id}/contact`}>
-            <Button>Contact farmer</Button>
+          <Link className={buttonClassName()} to={`/farmers/${profile.id}/contact`}>
+            Contact farmer
           </Link>
         </div>
       </div>
@@ -149,14 +164,15 @@ export function ProfileScreen() {
 }
 
 export function ContactScreen() {
-  const navigate = useNavigate();
+  const back = useBackNavigation('/farmers');
   const { id } = useParams();
   const { snapshot } = useSession();
   const profile = id ? viewProfile(snapshot, id) : undefined;
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState<string | null>(null);
   if (!profile) {
     return (
-      <Screen title="Contact" onBack={() => navigate('/farmers')}>
+      <Screen title="Contact" onBack={back}>
         <p className="empty">That farmer is not available to contact.</p>
       </Screen>
     );
@@ -165,30 +181,63 @@ export function ContactScreen() {
     `Hello ${profile.fullName}, I found ${profile.farmName} on Charms and I would like to ask about your ${profile.produce[0] ?? 'produce'}.`,
     300,
   );
-  const links = contactLinks(profile.phone, message);
+  const live = allowsOutboundContact(profile.source);
+  const links = live ? contactLinks(profile.phone, message) : null;
   return (
-    <Screen className="contact-screen" title="Contact farmer" onBack={() => navigate(-1)}>
+    <Screen className="contact-screen" title="Contact farmer" onBack={back}>
       <div className="lede">
         <h2>{profile.fullName}</h2>
         <p>
           {profile.farmName} · {formatPhone(profile.phone)}
         </p>
       </div>
+      {!live ? (
+        <p className="banner" role="status">
+          Demo only. This number is fictional. Charms will not open WhatsApp or dial from a seeded
+          farm.
+        </p>
+      ) : null}
       <p className="home-status">{message}</p>
+      {copyError ? (
+        <p className="form-error" role="alert">
+          {copyError}
+        </p>
+      ) : null}
       <div className="column-footer flush">
-        <a href={links.whatsapp} target="_blank" rel="noopener noreferrer">
-          <Button>WhatsApp</Button>
-        </a>
-        <a href={links.tel}>
-          <Button variant="secondary">Call</Button>
-        </a>
+        {links ? (
+          <>
+            <a
+              className={buttonClassName()}
+              href={links.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp
+            </a>
+            <a className={buttonClassName('secondary')} href={links.tel}>
+              Call
+            </a>
+          </>
+        ) : (
+          <>
+            <Button disabled>WhatsApp (demo only)</Button>
+            <Button variant="secondary" disabled>
+              Call (demo only)
+            </Button>
+          </>
+        )}
         <Button
           variant="secondary"
           onClick={() => {
-            const clipboard = navigator.clipboard;
-            void clipboard.writeText(message).then(
-              () => setCopied(true),
-              () => setCopied(false),
+            void navigator.clipboard.writeText(message).then(
+              () => {
+                setCopied(true);
+                setCopyError(null);
+              },
+              () => {
+                setCopied(false);
+                setCopyError('Could not copy the message. Select it and copy manually.');
+              },
             );
           }}
         >

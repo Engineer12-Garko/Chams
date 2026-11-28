@@ -15,10 +15,6 @@ function Chips() {
   return <Chip label="Tomatoes" pressed={on} onToggle={() => setOn((current) => !current)} />;
 }
 
-function Boom(): never {
-  throw new Error('boom');
-}
-
 describe('shared controls', () => {
   it('renders the column, a labelled field, and a password that can be shown', async () => {
     const user = userEvent.setup();
@@ -64,14 +60,22 @@ describe('shared controls', () => {
     await user.click(screen.getByRole('button', { name: 'Back' }));
   });
 
-  it('shows a recovery message when a child render throws', () => {
+  it('recovers when Back to home is pressed after a render error', async () => {
     vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const user = userEvent.setup();
+    let shouldThrow = true;
+    function MaybeBoom() {
+      if (shouldThrow) throw new Error('boom');
+      return <p>Welcome recovered</p>;
+    }
     render(
       <ErrorBoundary>
-        <Boom />
+        <MaybeBoom />
       </ErrorBoundary>,
     );
     expect(screen.getByRole('heading', { name: 'Something went wrong' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Back to home' })).toHaveAttribute('href', '#/');
+    shouldThrow = false;
+    await user.click(screen.getByRole('button', { name: 'Back to home' }));
+    expect(screen.getByText('Welcome recovered')).toBeInTheDocument();
   });
 });

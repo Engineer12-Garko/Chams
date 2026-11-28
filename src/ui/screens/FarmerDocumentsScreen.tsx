@@ -4,6 +4,7 @@ import { Navigate, useNavigate } from 'react-router-dom';
 import { AppError } from '../../domain/errors';
 import { toMediaRecord } from '../../domain/files';
 import { DOCUMENT_SLOTS } from '../../domain/produce';
+import { formatDuration } from '../../domain/time';
 import type { DocumentRecord, DocumentSlot, MediaRecord } from '../../domain/types';
 import { useSession } from '../../hooks/useSession';
 import { Button } from '../components/Button';
@@ -179,9 +180,7 @@ export function FarmerDocumentsScreen() {
         <span>
           <strong>{video ? video.fileName : 'Add a farm video'}</strong>
           <small>
-            {video?.durationSeconds
-              ? `0:${String(video.durationSeconds).padStart(2, '0')}`
-              : 'Up to 60 seconds'}
+            {video?.durationSeconds ? formatDuration(video.durationSeconds) : 'Up to 60 seconds'}
           </small>
         </span>
       </button>

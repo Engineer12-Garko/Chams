@@ -1,8 +1,9 @@
-import { lazy, Suspense, type ReactNode } from 'react';
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { lazy, Suspense, useEffect, type ReactNode } from 'react';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 
 import { useSession } from '../hooks/useSession';
 import { LoadingScreen } from '../ui/components/Screen';
+import { focusMain } from '../ui/focus';
 
 const WelcomeScreen = lazy(() =>
   import('../ui/screens/WelcomeScreen').then((m) => ({ default: m.WelcomeScreen })),
@@ -62,16 +63,28 @@ const ResetDemoScreen = lazy(() =>
   import('../ui/screens/AccountScreens').then((m) => ({ default: m.ResetDemoScreen })),
 );
 
+function FocusOnRoute() {
+  const location = useLocation();
+  useEffect(() => {
+    focusMain();
+  }, [location.pathname]);
+  return null;
+}
+
 function Gate({ children }: { children: ReactNode }) {
+  const location = useLocation();
   const { ready, snapshot } = useSession();
   if (!ready) return <LoadingScreen />;
-  if (!snapshot.session) return <Navigate to="/login" replace />;
+  if (!snapshot.session) {
+    return <Navigate to="/login" replace state={{ from: location.pathname }} />;
+  }
   return children;
 }
 
 export function AppRoutes() {
   return (
     <Suspense fallback={<LoadingScreen />}>
+      <FocusOnRoute />
       <Routes>
         <Route path="/" element={<WelcomeScreen />} />
         <Route path="/signup" element={<SignUpScreen />} />

@@ -18,6 +18,7 @@ const farmer = {
   phone: '+234 803 111 2233',
   email: 'amina@yusuf.farm',
   farmName: 'Yusuf Family Farm',
+  location: 'Ungwan Rimi, Kaduna',
   about: 'Tomatoes and pepper in Kaduna.',
   produce: ['Tomatoes'],
   note: '',
@@ -61,8 +62,9 @@ describe('forms', () => {
     expect(about.success).toBe(false);
   });
 
-  it('requires produce and matching passwords', () => {
+  it('requires produce, a farm address, and matching passwords', () => {
     expect(farmerDetailsSchema.safeParse({ ...farmer, produce: [] }).success).toBe(false);
+    expect(farmerDetailsSchema.safeParse({ ...farmer, location: '  ' }).success).toBe(false);
     const mismatch = signUpSchema.safeParse({
       role: 'buyer',
       phone: '+2348000000000',

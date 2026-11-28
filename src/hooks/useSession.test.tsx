@@ -50,6 +50,7 @@ function Harness() {
             phone: '+2348030003333',
             email: 'amina@yusuf.farm',
             farmName: 'Yusuf Family Farm',
+            location: 'Ungwan Rimi, Kaduna',
             about: 'Tomatoes in Kaduna.',
             produce: ['Tomatoes'],
             note: '',

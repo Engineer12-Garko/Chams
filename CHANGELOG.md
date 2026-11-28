@@ -6,6 +6,7 @@ All notable changes to Charms are recorded here. The format is based on Keep a C
 
 ### Added
 
+- Required farm address on farmer details; shown on the public profile and used in directory search.
 - Directory crop filter chips and a welcome “Browse farmers” link.
 - Login return-to path after a gated deep link.
 - Playwright projects for Pixel 7 (412×915) and desktop 1440×900.

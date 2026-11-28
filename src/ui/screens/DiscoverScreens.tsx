@@ -113,6 +113,7 @@ export function ProfileScreen() {
       </header>
       <div className="column-body profile-body">
         <h3>{profile.farmName}</h3>
+        <p className="about">{profile.location}</p>
         <p className="about">{profile.about}</p>
         {profile.rejectionReason ? <p className="banner">{profile.rejectionReason}</p> : null}
         <h3>What I sell</h3>

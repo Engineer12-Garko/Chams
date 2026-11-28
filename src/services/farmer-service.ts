@@ -40,7 +40,7 @@ export function saveFarmerDetails(snapshot: AppSnapshot, input: FarmerDetailsInp
     rejectionReason: existing?.rejectionReason ?? '',
     documents: existing?.documents ?? [],
     photos: existing?.photos ?? [],
-    location: existing?.location ?? 'Nigeria',
+    location: parsed.location,
   };
   if (existing?.video) profile.video = existing.video;
   return upsert(snapshot, profile);

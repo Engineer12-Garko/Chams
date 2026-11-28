@@ -29,6 +29,7 @@ const farmerInput = {
   phone: '+2348030001111',
   email: 'amina@yusuf.farm',
   farmName: 'Yusuf Family Farm',
+  location: 'Ungwan Rimi, Kaduna',
   about: 'Tomatoes in Kaduna.',
   produce: ['Tomatoes', 'Pepper'],
   note: 'Call in the morning.',

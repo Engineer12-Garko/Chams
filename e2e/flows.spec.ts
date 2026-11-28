@@ -91,6 +91,7 @@ test('a farmer can submit documents and see the timeline', async ({ page }) => {
   await page.getByLabel('Full name').fill('Amina Yusuf');
   await page.getByLabel('Email address').fill('amina@yusuf.farm');
   await page.getByLabel('Farm name').fill('Yusuf Family Farm');
+  await page.getByLabel('Farm address').fill('Ungwan Rimi, Kaduna');
   await page.getByLabel('About your farm').fill('Tomatoes and pepper in Kaduna.');
   await page.getByRole('button', { name: 'Continue' }).click();
   const file = {

@@ -66,6 +66,7 @@ export const farmerDetailsSchema = z.object({
     .max(120)
     .transform((value) => value.trim().toLowerCase()),
   farmName: trimmed(80, 'Enter your farm name.'),
+  location: trimmed(160, 'Enter your farm address.'),
   about: z
     .string()
     .refine((value) => sanitizeMultiline(value, 4000).length > 0, {

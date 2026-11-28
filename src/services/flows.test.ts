@@ -56,10 +56,12 @@ describe('auth and catalogue', () => {
       phone: '+2348030000000',
       email: 'amina@farm.test',
       farmName: 'Yusuf Family Farm',
+      location: 'Ungwan Rimi, Kaduna',
       about: 'Tomatoes in Kaduna.',
       produce: ['Tomatoes'],
       note: '',
     });
+    expect(saved.farmers[0]?.location).toBe('Ungwan Rimi, Kaduna');
     expect(() => submitFarmer(saved, { documents: [], photos: [] })).toThrow(/National ID/);
     const submitted = submitFarmer(saved, {
       documents: [

@@ -71,6 +71,7 @@ describe('schema guards', () => {
       phone: '+2348000000000',
       email: 'not-an-email',
       farmName: 'Farm',
+      location: '   ',
       about: '   ',
       produce: ['Tomatoes'],
       note: '',
@@ -80,6 +81,7 @@ describe('schema guards', () => {
       const errors = fieldErrors(empty.error);
       expect(errors.fullName).toBeTruthy();
       expect(errors.email).toBeTruthy();
+      expect(errors.location).toBeTruthy();
     }
   });
 

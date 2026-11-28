@@ -21,6 +21,7 @@ export function FarmerDetailsScreen() {
   const [phone, setPhone] = useState(farmer?.phone ?? account?.phone ?? '');
   const [email, setEmail] = useState(farmer?.email ?? '');
   const [farmName, setFarmName] = useState(farmer?.farmName ?? '');
+  const [location, setLocation] = useState(farmer?.location ?? '');
   const [about, setAbout] = useState(farmer?.about ?? '');
   const [produce, setProduce] = useState<string[]>([]);
   const [note, setNote] = useState('');
@@ -44,6 +45,7 @@ export function FarmerDetailsScreen() {
     setPhone(farmer.phone);
     setEmail(farmer.email);
     setFarmName(farmer.farmName);
+    setLocation(farmer.location === 'Nigeria' ? '' : farmer.location);
     setAbout(farmer.about);
     setNote(farmer.note);
     setProduce(farmer.produce);
@@ -64,6 +66,7 @@ export function FarmerDetailsScreen() {
       phone,
       email,
       farmName,
+      location,
       about,
       produce,
       note,
@@ -129,6 +132,16 @@ export function FarmerDetailsScreen() {
           value={farmName}
           error={errors.farmName}
           onChange={(event) => setFarmName(event.target.value)}
+        />
+        <TextField
+          label="Farm address"
+          name="location"
+          autoComplete="street-address"
+          placeholder="Town, LGA, state — or full farm address"
+          value={location}
+          error={errors.location}
+          hint="Buyers use this to find farms near them."
+          onChange={(event) => setLocation(event.target.value)}
         />
         <TextField
           multiline

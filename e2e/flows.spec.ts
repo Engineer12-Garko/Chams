@@ -31,6 +31,44 @@ test('welcome matches the offer and stays a centred column', async ({ page }) =>
   expect(axe.violations).toEqual([]);
 });
 
+test('phone layouts fit the viewport and desktop layouts expand', async ({ page }) => {
+  for (const width of [320, 375, 412]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/Chams/#/');
+    await expect(page.getByRole('heading', { name: /Fresh from the farm/ })).toBeVisible();
+    const mobile = await page.getByTestId('app-column').evaluate((element) => ({
+      width: element.getBoundingClientRect().width,
+      scrollWidth: document.documentElement.scrollWidth,
+    }));
+    expect(mobile.width).toBeLessThanOrEqual(width);
+    expect(mobile.scrollWidth).toBeLessThanOrEqual(width);
+  }
+
+  for (const width of [768, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/Chams/#/');
+    await expect(page.getByRole('heading', { name: /Fresh from the farm/ })).toBeVisible();
+    const desktop = await page.getByTestId('app-column').evaluate((element) => ({
+      width: element.getBoundingClientRect().width,
+      scrollWidth: document.documentElement.scrollWidth,
+    }));
+    expect(desktop.width).toBeGreaterThan(700);
+    expect(desktop.width).toBeLessThanOrEqual(1200);
+    expect(desktop.scrollWidth).toBeLessThanOrEqual(width);
+
+    await page.goto('/Chams/#/farmers');
+    await expect(page.getByRole('heading', { name: 'Find a farmer' })).toBeVisible();
+    const cards = await page.locator('.directory-screen .list-card').evaluateAll((elements) =>
+      elements.slice(0, 2).map((element) => {
+        const bounds = element.getBoundingClientRect();
+        return { x: bounds.x, y: bounds.y };
+      }),
+    );
+    expect(cards[1]?.x).toBeGreaterThan(cards[0]?.x ?? Infinity);
+    expect(cards[1]?.y).toBe(cards[0]?.y);
+  }
+});
+
 test('production CSP allows screen styles without inline styles', async ({ page }) => {
   await page.goto('/Chams/#/signup');
   await expect(page.getByRole('heading', { name: 'Create your account' })).toBeVisible();

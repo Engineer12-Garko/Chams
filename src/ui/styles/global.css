@@ -1077,3 +1077,224 @@ video {
   clip: rect(0, 0, 0, 0);
   border: 0;
 }
+
+@media (min-width: 768px) {
+  .column:not(.welcome-page):not(.profile-page) {
+    width: min(calc(100% - 48px), 1200px);
+    min-height: calc(100dvh - 48px);
+    margin: 24px auto;
+    border-radius: 24px;
+    box-shadow: 0 18px 56px rgb(23 37 28 / 10%);
+  }
+
+  .welcome-page,
+  .profile-page {
+    width: min(calc(100% - 48px), 1200px);
+    min-height: calc(100dvh - 48px);
+    margin: 24px auto;
+    border-radius: 24px;
+    box-shadow: 0 18px 56px rgb(23 37 28 / 10%);
+    overflow: hidden;
+  }
+
+  .status {
+    display: none;
+  }
+
+  .topbar {
+    width: min(calc(100% - 32px), 1040px);
+    min-height: 68px;
+    margin: 12px auto 0;
+    padding: 0 12px;
+    grid-template-columns: 56px 1fr 56px;
+  }
+
+  .topbar h1 {
+    font-size: 20px;
+  }
+
+  .column-body {
+    width: min(100%, 1080px);
+    margin-inline: auto;
+    padding: 28px 40px 48px;
+  }
+
+  .column-body > form {
+    width: min(100%, 760px);
+    flex: none;
+    margin: auto;
+  }
+
+  .column-body > form .column-footer {
+    margin-top: 24px;
+  }
+
+  .welcome-page {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.9fr) minmax(360px, 1.1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .welcome-page > .hero {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    min-height: 100%;
+    height: 100%;
+    padding-bottom: 48px;
+    border-radius: 24px 0 0 24px;
+  }
+
+  .welcome-page .hero-lines {
+    bottom: 14%;
+    height: 240px;
+  }
+
+  .welcome-page .sun {
+    width: 128px;
+    height: 128px;
+    right: 12%;
+    top: 24%;
+  }
+
+  .welcome-page .brand {
+    padding: 36px 40px 0;
+  }
+
+  .welcome-page > .welcome-rest {
+    grid-column: 2;
+    grid-row: 1;
+    justify-content: center;
+    padding: 40px 56px 12px;
+  }
+
+  .welcome-page .welcome-copy {
+    padding: 0 0 8px;
+  }
+
+  .welcome-page .welcome-copy h1 {
+    font-size: clamp(34px, 3.4vw, 48px);
+    line-height: 1.2;
+  }
+
+  .welcome-page .role-list {
+    width: min(100%, 680px);
+    padding: 22px 0 0;
+    gap: 16px;
+  }
+
+  .welcome-page .role-card {
+    min-height: 108px;
+  }
+
+  .welcome-page > .column-footer {
+    grid-column: 2;
+    grid-row: 2;
+    padding: 20px 56px 36px;
+  }
+
+  .directory-screen .column-body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    gap: 16px 20px;
+  }
+
+  .directory-screen .lede,
+  .directory-screen .search,
+  .directory-screen .empty {
+    grid-column: 1 / -1;
+  }
+
+  .directory-screen .list-card {
+    min-width: 0;
+    margin-top: 0;
+  }
+
+  .buyer-dashboard .column-body,
+  .farmer-dashboard .column-body,
+  .review-screen .column-body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    gap: 18px 24px;
+  }
+
+  .buyer-dashboard .lede,
+  .buyer-dashboard .section-title,
+  .buyer-dashboard .empty,
+  .buyer-dashboard .column-footer,
+  .buyer-dashboard .tool-row,
+  .farmer-dashboard .lede,
+  .farmer-dashboard .column-footer,
+  .farmer-dashboard .tool-row,
+  .review-screen .lede,
+  .review-screen .empty,
+  .review-screen .error {
+    grid-column: 1 / -1;
+  }
+
+  .buyer-dashboard .list-card,
+  .review-screen .home-status {
+    min-width: 0;
+    margin-top: 0;
+  }
+
+  .farmer-dashboard .home-status {
+    margin-top: 0;
+  }
+
+  .farmer-dashboard .chips {
+    align-content: start;
+  }
+
+  .review-screen .home-status {
+    padding: 22px;
+  }
+
+  .profile-page {
+    display: grid;
+    grid-template-columns: minmax(300px, 0.8fr) minmax(0, 1.2fr);
+    align-items: stretch;
+  }
+
+  .profile-head {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 36px;
+    border-radius: 24px 0 0 24px;
+  }
+
+  .profile-head .topbar {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .profile-body {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px 48px;
+  }
+
+  .contact-screen .column-body,
+  .submitted-screen .column-body {
+    max-width: 760px;
+  }
+
+  .tool-row {
+    flex-wrap: wrap;
+  }
+}
+
+@media (min-width: 1100px) {
+  .directory-screen .column-body,
+  .buyer-dashboard .column-body {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

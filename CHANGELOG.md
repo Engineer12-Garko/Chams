@@ -6,6 +6,7 @@ All notable changes to Charms are recorded here. The format is based on Keep a C
 
 ### Added
 
+- Responsive desktop layouts while preserving the designed mobile experience.
 - Software requirements, user stories, UML, architecture notes, test plan, and traceability matrix.
 - Design tokens decoded from the Figma `fig-kiwi` file (version 106).
 - Static Charms demo: welcome, accounts, phone check, farmer and buyer onboarding, directory, profiles, contact, reviewer desk, and demo reset.

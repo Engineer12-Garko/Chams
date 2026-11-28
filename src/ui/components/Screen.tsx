@@ -6,17 +6,29 @@ type ScreenProps = {
   children: ReactNode;
   footer?: ReactNode;
   title?: string;
+  className?: string;
   onBack?: () => void;
   tone?: 'plain' | 'light';
 };
 
 /**
- * The 412px column shared by every screen. The status time is part of the
+ * Shared phone-width and desktop shell. The status time is part of the
  * Figma frames; it is hidden from assistive tech because it is not a live clock.
  */
-export function Screen({ children, footer, title, onBack, tone = 'plain' }: ScreenProps) {
+export function Screen({
+  children,
+  footer,
+  title,
+  className,
+  onBack,
+  tone = 'plain',
+}: ScreenProps) {
   return (
-    <main id="main" className="column" data-testid="app-column">
+    <main
+      id="main"
+      className={className ? `column ${className}` : 'column'}
+      data-testid="app-column"
+    >
       <div className={tone === 'light' ? 'status light' : 'status'} aria-hidden="true">
         9:41
       </div>

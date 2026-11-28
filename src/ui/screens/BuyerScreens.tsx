@@ -165,7 +165,7 @@ export function BuyerHomeScreen() {
   const farms = recommend(snapshot, buyer.products);
   const first = buyer.fullName.split(' ')[0] ?? buyer.fullName;
   return (
-    <Screen title="Home">
+    <Screen className="buyer-dashboard" title="Home">
       <div className="lede">
         <h2>Hello, {first}</h2>
         <p>

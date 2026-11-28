@@ -8,7 +8,9 @@ async function shot(page: Page, name: string, width: number): Promise<void> {
 
 async function join(page: Page, role: 'farmer' | 'buyer', phone: string): Promise<void> {
   await page.goto('/Chams/#/');
-  await page.getByRole('link', { name: role === 'farmer' ? /I am a farmer/ : /I am a buyer/ }).click();
+  await page
+    .getByRole('link', { name: role === 'farmer' ? /I am a farmer/ : /I am a buyer/ })
+    .click();
   await page.getByLabel('Phone number').fill(phone);
   await page.getByLabel('Create password').fill('long-enough');
   await page.getByLabel('Confirm password').fill('long-enough');
@@ -35,7 +37,9 @@ test('capture the designed screens', async ({ page }) => {
       await page.getByLabel(`Digit ${digit}`).fill(digit);
     }
     await page.getByRole('button', { name: 'Verify and continue' }).click();
-    await expect(page.getByRole('heading', { name: 'Tell us about you and your farm' })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { name: 'Tell us about you and your farm' }),
+    ).toBeVisible();
     await shot(page, 'farmer-details', width);
     await page.getByLabel('Full name').fill('Amina Yusuf');
     await page.getByLabel('Email address').fill('amina@yusuf.farm');
@@ -47,14 +51,18 @@ test('capture the designed screens', async ({ page }) => {
     const file = { name: 'id.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4') };
     await page.getByLabel('National ID or passport').setInputFiles(file);
     await page.getByLabel('Proof of land').setInputFiles({ ...file, name: 'land.pdf' });
-    await page.getByLabel('Farm or business registration').setInputFiles({ ...file, name: 'cac.pdf' });
+    await page
+      .getByLabel('Farm or business registration')
+      .setInputFiles({ ...file, name: 'cac.pdf' });
     await page.getByLabel('Farm photo').setInputFiles({
       name: 'field.jpg',
       mimeType: 'image/jpeg',
       buffer: Buffer.from([0xff, 0xd8, 0xff, 0xd9]),
     });
     await page.getByRole('button', { name: 'Submit for review' }).click();
-    await expect(page.getByRole('heading', { level: 2, name: 'Documents submitted' })).toBeVisible();
+    await expect(
+      page.getByRole('heading', { level: 2, name: 'Documents submitted' }),
+    ).toBeVisible();
     await shot(page, 'submitted', width);
     await page.getByRole('link', { name: 'Preview my profile' }).click();
     await shot(page, 'profile-own', width);
@@ -81,8 +89,9 @@ test('capture the designed screens', async ({ page }) => {
     await shot(page, 'buyer-home', width);
     if (width === 1280) {
       const box = await page.getByTestId('app-column').boundingBox();
-      expect(box?.width ?? 0).toBeLessThanOrEqual(412);
-      expect((box?.x ?? 0) > 100).toBe(true);
+      expect(box?.width ?? 0).toBeGreaterThan(700);
+      expect(box?.width ?? 0).toBeLessThanOrEqual(1200);
+      expect((box?.x ?? 0) >= 32).toBe(true);
     }
   }
 });

@@ -12,7 +12,7 @@ export function SubmittedScreen() {
   if (!account || account.role !== 'farmer' || !farmer) return <Navigate to="/login" replace />;
   const count = farmer.documents.length;
   return (
-    <Screen>
+    <Screen className="submitted-screen">
       <div className="success-mark" aria-hidden="true">
         <span>
           <CheckIcon />
@@ -81,7 +81,7 @@ export function FarmerHomeScreen() {
   if (!farmer) return <Navigate to="/farmer/details" replace />;
   const first = farmer.fullName.split(' ')[0] ?? farmer.fullName;
   return (
-    <Screen title="Home">
+    <Screen className="farmer-dashboard" title="Home">
       <div className="lede">
         <h2>Hello, {first}</h2>
         <p>{farmer.farmName}</p>

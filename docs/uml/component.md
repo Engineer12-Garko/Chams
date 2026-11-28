@@ -48,10 +48,10 @@ flowchart TB
 
 The dashed lines are the two implementations of one interface. Tests bind `MemoryRepository`. The browser binds `LocalRepository`. Screens never import either class.
 
-| UI piece                     | Responsibility                                        |
-| ---------------------------- | ----------------------------------------------------- |
-| `Screen`                     | 412px column, status bar, optional back title, footer |
-| `TextField`, `PasswordField` | Label, hint, error, described-by                      |
-| `Chip`                       | Toggle a produce or buyer type                        |
-| `Button`                     | Primary, secondary, and text actions                  |
-| Route screens                | One folder per flow, lazy-loaded                      |
+| UI piece                     | Responsibility                                                     |
+| ---------------------------- | ------------------------------------------------------------------ |
+| `Screen`                     | Responsive shell, phone status bar, optional back title and footer |
+| `TextField`, `PasswordField` | Label, hint, error, described-by                                   |
+| `Chip`                       | Toggle a produce or buyer type                                     |
+| `Button`                     | Primary, secondary, and text actions                               |
+| Route screens                | One folder per flow, lazy-loaded                                   |

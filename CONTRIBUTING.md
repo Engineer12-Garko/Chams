@@ -35,7 +35,7 @@ Use a Conventional Commit subject:
 
 ## Design
 
-Do not restyle the column. Colours, type, radii, and copy come from `docs/design/tokens.md`. If a measurement looks wrong, check the decoded frame before inventing a new value.
+Preserve the 412px Figma layout on phones. Desktop breakpoints may arrange content in wider grids while keeping forms readable. Colours, type, radii, and copy come from `docs/design/tokens.md`; check the decoded frame before changing those values.
 
 ## Architecture
 

@@ -18,7 +18,7 @@ Page 2 in the file is empty. An internal canvas holds early swatches that the sc
 
 ## Frame
 
-Every screen frame is **412 × 917**. Farmer sign-up was drawn on a nested 390 × 980 frame (`farmer_1_details`) placed inside the 412 frame. The app uses one 412-wide column and the shared control metrics below so that screen matches its siblings. Copy, order, and colours stay as drawn.
+Every mobile screen frame is **412 × 917**. Farmer sign-up was drawn on a nested 390 × 980 frame (`farmer_1_details`) placed inside the 412 frame. The app preserves this compact phone layout at mobile widths; desktop breakpoints expand the same content into wider layouts. Copy, order, and colours stay as drawn.
 
 ## Colour
 

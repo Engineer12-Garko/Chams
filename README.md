@@ -44,7 +44,7 @@ Passwords are stored only as a salted SHA-256 digest in `localStorage` (`charms.
 
 Designed frames: Welcome, Create account, Log in, Verify phone, Farmer sign-up, Documents, Documents submitted, Farmer profile, Buyer sign-up.
 
-Connecting screens in the same column: Farmer home, Buyer home, Directory, Contact, Forgot password, Reviewer desk, Terms, Privacy, Demo reset.
+Connecting flows: Farmer home, Buyer home, Directory, Contact, Forgot password, Reviewer desk, Terms, Privacy, Demo reset. Desktop screens use wider responsive layouts; phones retain the designed column.
 
 ## Tech
 

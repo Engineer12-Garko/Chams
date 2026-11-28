@@ -16,7 +16,7 @@ export function DirectoryScreen() {
   const [query, setQuery] = useState('');
   const farms = useMemo(() => searchFarmers(snapshot, query), [query, snapshot]);
   return (
-    <Screen title="Farmers" onBack={() => navigate(-1)}>
+    <Screen className="directory-screen" title="Farmers" onBack={() => navigate(-1)}>
       <div className="lede">
         <h2>Find a farmer</h2>
         <p>Search by name, town, or what they sell.</p>
@@ -70,7 +70,7 @@ export function ProfileScreen() {
   const verified = profile.status === 'verified';
   const tiles = profile.photos.length > 0 ? profile.photos : ['', '', ''];
   return (
-    <main id="main" className="column" data-testid="app-column">
+    <main id="main" className="column profile-page" data-testid="app-column">
       <header className="profile-head">
         <div className="status light" aria-hidden="true">
           9:41
@@ -167,7 +167,7 @@ export function ContactScreen() {
   );
   const links = contactLinks(profile.phone, message);
   return (
-    <Screen title="Contact farmer" onBack={() => navigate(-1)}>
+    <Screen className="contact-screen" title="Contact farmer" onBack={() => navigate(-1)}>
       <div className="lede">
         <h2>{profile.fullName}</h2>
         <p>

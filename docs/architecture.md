@@ -61,7 +61,7 @@ Zod schemas in `src/domain/schemas.ts` are the only definition of a valid phone,
 
 ## 5. Design tokens
 
-CSS variables in `src/ui/styles/global.css` copy the decoded paints, type scale, radii, and the 21px inset. The column is `min(100%, 412px)`, centred. A fake status time (`9:41`) is rendered because it is part of every frame; it is `aria-hidden` so it is not announced as the real time.
+CSS variables in `src/ui/styles/global.css` copy the decoded paints, type scale, radii, and the 21px inset. The phone layout is `min(100%, 412px)`; desktop breakpoints expand it into a centered workspace with responsive content grids. A fake status time (`9:41`) is rendered on phone layouts because it is part of every frame; it is `aria-hidden` so it is not announced as the real time.
 
 DM Sans is self-hosted with `@fontsource/dm-sans` so the production Content-Security-Policy does not need a font host.
 
@@ -87,9 +87,9 @@ One schema serves the form, the service, and the tests. Hand-written validators 
 
 Paints, type, and radii are taken from `canvas.fig` (version 106), not from the thumbnail. The unused internal swatches (`#2e7d32` and friends) are documented and not applied. Farmer details was drawn at 390px inside the 412 frame; controls use the 412-frame metrics so the app has one input and one button.
 
-### ADR-006 Centred column, not a desktop restyle
+### ADR-006 Responsive phone and desktop layouts
 
-Wider viewports keep the phone column. Stretching cards across 1280px would invent a layout the file does not contain.
+Phone widths preserve the decoded 412px design. Wider viewports use an expanded workspace, multi-column directories and dashboards, and readable maximum widths for forms. This keeps the visual design consistent while making desktop use practical.
 
 ### ADR-007 Demo password digest
 

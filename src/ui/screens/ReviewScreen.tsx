@@ -20,7 +20,7 @@ export function ReviewScreen() {
   );
 
   return (
-    <Screen title="Reviewer desk" onBack={() => navigate(-1)}>
+    <Screen className="review-screen" title="Reviewer desk" onBack={() => navigate(-1)}>
       <div className="lede">
         <h2>Farms waiting</h2>
         <p>

@@ -6,7 +6,7 @@
 | ------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | Unit          | Vitest                                        | Schemas, verification transitions, phone and text rules, password digest, catalogue search, repository round-trip, storage failures, hooks |
 | Integration   | Vitest + Testing Library                      | A screen renders its labels and a service error reaches the field                                                                          |
-| End to end    | Playwright (Chromium)                         | The farmer path, the buyer path, log-in, directory, contact links, and demo reset, at 375px and 1280px                                     |
+| End to end    | Playwright (Chromium)                         | The farmer path, the buyer path, log-in, directory, contact links, and demo reset across phone and desktop widths                          |
 | Build         | `tsc` and `vite build`                        | Strict types and a static bundle with base `/Chams/`                                                                                       |
 | Lint          | ESLint + Prettier                             | The rules in the repository, including no explicit `any`                                                                                   |
 | Manual visual | Playwright screenshots in `docs/screenshots/` | Each screen beside the decoded frame metrics                                                                                               |
@@ -35,7 +35,7 @@ Out of scope: real SMS, visual pixel-diff of every vector, Lighthouse on every r
 | TC-14 | FR-05                             | E2E   | Log in with the password just created opens home; a wrong password does not                     |
 | TC-15 | FR-23, FR-19                      | E2E   | Directory search and contact links                                                              |
 | TC-16 | FR-26                             | E2E   | Demo reset returns to welcome                                                                   |
-| TC-17 | NFR-03                            | E2E   | At 1280px the column is centred and at most 412px wide                                          |
+| TC-17 | NFR-03                            | E2E   | Phone widths have no horizontal overflow; desktop directory displays multiple columns           |
 | TC-18 | FR-30                             | Build | Reloading a hashed route still renders the app                                                  |
 | TC-19 | NFR-04                            | Unit  | A path-like upload name is reduced to the file name; a non-Nigerian number cannot become a link |
 | TC-20 | FR-28, NFR-05                     | Unit  | A failed save keeps the visit going; a failed reset does not pretend the data is gone           |
@@ -52,7 +52,7 @@ Recorded from the local run that produced this commit. CI on the pull request re
 | -------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Unit and integration | pass                                                           | 45 tests, 10 files (`npm test`)                                                                                                                                      |
 | Coverage             | 97.9% statements, 90.4% branches, 97.5% functions, 98.6% lines | Scoped to domain, services, data, hooks, shared components, and the error boundary. CI fails below 80% statements or 70% branches.                                   |
-| E2E                  | pass                                                           | 5 flow tests plus a screenshot pass, Chromium at 375px (`npm run test:e2e`)                                                                                          |
+| E2E                  | pass                                                           | 6 flow tests plus a screenshot pass, Chromium at phone and desktop widths (`npm run test:e2e`)                                                                       |
 | Lint                 | pass                                                           | `npm run lint`                                                                                                                                                       |
 | Typecheck            | pass                                                           | `npm run typecheck` (`strict: true`)                                                                                                                                 |
 | Lighthouse           | performance 99, accessibility 100, best-practices 96, SEO 100  | Welcome, headless Chromium, production preview. The remaining best-practices points are unused JavaScript from the route split and source maps, not a console error. |

@@ -12,13 +12,13 @@ stateDiagram-v2
   Verified --> [*]
 ```
 
-| State | What the farmer sees | Public directory |
-| --- | --- | --- |
-| Details | Farmer sign-up form | Hidden |
-| Documents | Upload screen, earlier answers kept | Hidden |
-| InReview | Timeline, “Review in progress” | Hidden |
-| Rejected | Home shows the reason and a link to upload again | Hidden |
-| Verified | “Verified farmer” pill | Listed |
+| State     | What the farmer sees                             | Public directory |
+| --------- | ------------------------------------------------ | ---------------- |
+| Details   | Farmer sign-up form                              | Hidden           |
+| Documents | Upload screen, earlier answers kept              | Hidden           |
+| InReview  | Timeline, “Review in progress”                   | Hidden           |
+| Rejected  | Home shows the reason and a link to upload again | Hidden           |
+| Verified  | “Verified farmer” pill                           | Listed           |
 
 Seeded profiles are created already in `Verified`. They have no account and cannot be rejected from the reviewer desk.
 

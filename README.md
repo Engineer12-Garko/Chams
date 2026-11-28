@@ -26,17 +26,17 @@ The preview is served under `/Chams/`, the same base path as GitHub Pages.
 
 There is no server and no real SMS.
 
-| Step | What to do |
-| --- | --- |
-| Join | Welcome → I am a farmer, or I am a buyer |
-| Code | Type any 6 digits. `123456` is the example used in the docs |
-| Farmer | Fill the farm form, attach a small PDF or JPG for the three required rows, add a photo, submit |
-| Buyer | Choose a buyer type and a few products |
-| Log in | Use the same phone and password. Valid-looking input is enough for a phone that has no account yet |
-| Directory | Search by name, town, or produce. Seeded farms are Nigerian examples |
-| Contact | Open a profile and use WhatsApp or the phone link |
-| Review | Reviewer desk can approve or reject a farm you submitted |
-| Reset | Demo reset clears accounts you created and keeps the seeded farms |
+| Step      | What to do                                                                                         |
+| --------- | -------------------------------------------------------------------------------------------------- |
+| Join      | Welcome → I am a farmer, or I am a buyer                                                           |
+| Code      | Type any 6 digits. `123456` is the example used in the docs                                        |
+| Farmer    | Fill the farm form, attach a small PDF or JPG for the three required rows, add a photo, submit     |
+| Buyer     | Choose a buyer type and a few products                                                             |
+| Log in    | Use the same phone and password. Valid-looking input is enough for a phone that has no account yet |
+| Directory | Search by name, town, or produce. Seeded farms are Nigerian examples                               |
+| Contact   | Open a profile and use WhatsApp or the phone link                                                  |
+| Review    | Reviewer desk can approve or reject a farm you submitted                                           |
+| Reset     | Demo reset clears accounts you created and keeps the seeded farms                                  |
 
 Passwords are stored only as a salted SHA-256 digest in `localStorage` (`charms.v1`). That is a demo stand-in, not production authentication.
 
@@ -52,17 +52,17 @@ React, TypeScript (strict), Vite, React Router (hash), Zod, Vitest, Playwright, 
 
 ## Docs
 
-| Document | Contents |
-| --- | --- |
-| [SRS](docs/SRS.md) | Requirements, actors, constraints |
-| [User stories](docs/user-stories.md) | Stories and acceptance criteria |
-| [Design tokens](docs/design/tokens.md) | Values decoded from the Figma file |
-| [Architecture](docs/architecture.md) | Layers, routing, ADRs |
-| [UML](docs/uml/use-case.md) | Use cases, domain, sequences, activities, state, components, deployment |
-| [Test plan](docs/test-plan.md) | Cases and results |
-| [Traceability](docs/traceability-matrix.md) | Requirement → story → module → test |
-| [Changelog](CHANGELOG.md) | Release notes |
-| [Contributing](CONTRIBUTING.md) | Local workflow |
+| Document                                    | Contents                                                                |
+| ------------------------------------------- | ----------------------------------------------------------------------- |
+| [SRS](docs/SRS.md)                          | Requirements, actors, constraints                                       |
+| [User stories](docs/user-stories.md)        | Stories and acceptance criteria                                         |
+| [Design tokens](docs/design/tokens.md)      | Values decoded from the Figma file                                      |
+| [Architecture](docs/architecture.md)        | Layers, routing, ADRs                                                   |
+| [UML](docs/uml/use-case.md)                 | Use cases, domain, sequences, activities, state, components, deployment |
+| [Test plan](docs/test-plan.md)              | Cases and results                                                       |
+| [Traceability](docs/traceability-matrix.md) | Requirement → story → module → test                                     |
+| [Changelog](CHANGELOG.md)                   | Release notes                                                           |
+| [Contributing](CONTRIBUTING.md)             | Local workflow                                                          |
 
 UML index: [use case](docs/uml/use-case.md), [domain](docs/uml/domain-model.md), [sign-up sequence](docs/uml/sequence-signup-verify.md), [onboarding sequence](docs/uml/sequence-farmer-onboarding.md), [discovery sequence](docs/uml/sequence-buyer-discover.md), [activities](docs/uml/activity-main-flows.md), [verification state](docs/uml/state-verification.md), [components](docs/uml/component.md), [deployment](docs/uml/deployment.md).
 

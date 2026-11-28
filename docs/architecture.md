@@ -22,27 +22,27 @@ Dependency direction is inward. `ui` may call `services` and read `domain` types
 
 Hash routing (`#/farmers/amina`) so GitHub Pages can host the app without a 404 rewrite. The production asset base is `/Chams/`. Development uses `/` so local URLs stay short.
 
-| Hash | Screen |
-| --- | --- |
-| `#/` | Welcome |
-| `#/signup` | Create account |
-| `#/login` | Log in |
-| `#/forgot` | Forgot password |
-| `#/reset-password` | New password after a code |
-| `#/verify` | 6-digit code |
-| `#/farmer/details` | Farmer sign-up |
-| `#/farmer/documents` | Document upload |
-| `#/farmer/submitted` | Timeline |
-| `#/farmer/home` | Farmer home |
-| `#/buyer/details` | Buyer sign-up |
-| `#/buyer/home` | Buyer home |
-| `#/farmers` | Directory |
-| `#/farmers/:id` | Profile |
-| `#/farmers/:id/contact` | Contact |
-| `#/review` | Reviewer desk |
-| `#/terms` | Terms |
-| `#/privacy` | Privacy |
-| `#/reset-demo` | Demo reset |
+| Hash                    | Screen                    |
+| ----------------------- | ------------------------- |
+| `#/`                    | Welcome                   |
+| `#/signup`              | Create account            |
+| `#/login`               | Log in                    |
+| `#/forgot`              | Forgot password           |
+| `#/reset-password`      | New password after a code |
+| `#/verify`              | 6-digit code              |
+| `#/farmer/details`      | Farmer sign-up            |
+| `#/farmer/documents`    | Document upload           |
+| `#/farmer/submitted`    | Timeline                  |
+| `#/farmer/home`         | Farmer home               |
+| `#/buyer/details`       | Buyer sign-up             |
+| `#/buyer/home`          | Buyer home                |
+| `#/farmers`             | Directory                 |
+| `#/farmers/:id`         | Profile                   |
+| `#/farmers/:id/contact` | Contact                   |
+| `#/review`              | Reviewer desk             |
+| `#/terms`               | Terms                     |
+| `#/privacy`             | Privacy                   |
+| `#/reset-demo`          | Demo reset                |
 
 ## 3. State
 
@@ -97,7 +97,7 @@ Passwords are salted SHA-256 digests via Web Crypto. That avoids storing the raw
 
 ### ADR-008 Production CSP, relaxed dev CSP
 
-Vite’s dev server injects inline scripts for refresh. The production `index.html` gets a strict policy (self for scripts, styles, and fonts; images allow `data:` and `blob:` for local previews; `object-src 'none'`). The dev server does not use that policy.
+Vite’s dev server injects inline scripts for refresh. The production `index.html` gets a strict policy (self for scripts, styles, and fonts; images allow `data:` and `blob:` for local previews; `object-src 'none'`). `frame-ancestors` is not in that meta tag, because browsers ignore it there and log an error. A server header is the right place for it. The dev server does not use the production policy.
 
 ### ADR-009 Route-level code splitting
 

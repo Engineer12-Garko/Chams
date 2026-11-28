@@ -6,7 +6,8 @@
   --gold: #e8b931;
   --text: #17251c;
   --muted: #66736a;
-  --placeholder: #8c978f;
+  --placeholder: #66736a;
+  --panel-copy: #4f5c54;
   --surface: #ffffff;
   --line: #d3dacf;
   --soft: #eaf2ec;
@@ -15,6 +16,10 @@
   --track: #e4eae1;
   --danger: #8c2f2f;
   --inset: 21px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
   --radius-field: 13px;
   --radius-button: 15px;
   --radius-card: 17px;
@@ -68,8 +73,7 @@ a {
 
 .role-card,
 .list-card,
-.farm-card,
-a:has(.btn) {
+.farm-card {
   text-decoration: none;
 }
 
@@ -115,6 +119,9 @@ video {
   display: flex;
   flex-direction: column;
   position: relative;
+  padding-top: var(--safe-top);
+  padding-right: var(--safe-right);
+  padding-left: var(--safe-left);
 }
 
 @media (min-width: 480px) {
@@ -129,7 +136,7 @@ video {
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 4px var(--inset) 16px;
+  padding: 4px var(--inset) calc(16px + var(--safe-bottom));
 }
 
 .column-body > form {
@@ -150,7 +157,7 @@ video {
 }
 
 .column-footer {
-  padding: 8px var(--inset) 28px;
+  padding: 8px var(--inset) calc(28px + var(--safe-bottom));
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -175,7 +182,7 @@ video {
 
 .topbar {
   display: grid;
-  grid-template-columns: 44px 1fr 44px;
+  grid-template-columns: 48px 1fr 48px;
   align-items: center;
   min-height: 48px;
   padding: 0 8px;
@@ -189,8 +196,8 @@ video {
 }
 
 .icon-button {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border: 0;
   background: transparent;
   display: grid;
@@ -410,7 +417,7 @@ video {
   border: 1.5px solid var(--line);
   background: var(--surface);
   padding: 0 16px;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .field textarea {
@@ -454,9 +461,11 @@ video {
 
 .ghost {
   position: absolute;
-  right: 8px;
-  top: 8px;
-  height: 36px;
+  right: 4px;
+  top: 4px;
+  min-width: 48px;
+  height: 44px;
+  padding: 0 10px;
   border: 0;
   background: transparent;
   color: var(--hero);
@@ -482,6 +491,15 @@ video {
   color: #fff;
   font-size: 16px;
   font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  text-align: center;
+}
+
+a.btn {
+  color: #fff;
 }
 
 .btn:disabled {
@@ -493,6 +511,10 @@ video {
   background: var(--surface);
   color: var(--hero);
   border: 1.5px solid var(--hero);
+}
+
+a.btn.secondary {
+  color: var(--hero);
 }
 
 .segment {
@@ -526,14 +548,17 @@ video {
   gap: 12px;
   margin-top: 18px;
   font-size: 13px;
+  min-height: 48px;
 }
 
 .check input {
-  width: 23px;
+  width: 24px;
   height: 24px;
-  margin: 0;
+  margin: 12px 0 0;
   accent-color: var(--hero);
   flex: none;
+  transform: scale(1.25);
+  transform-origin: center top;
 }
 
 .progress {
@@ -562,8 +587,8 @@ video {
 }
 
 .chip {
-  min-height: 34px;
-  padding: 0 14px;
+  min-height: 48px;
+  padding: 0 16px;
   border-radius: 999px;
   border: 1.5px solid var(--line);
   background: var(--surface);
@@ -591,10 +616,11 @@ video {
 
 .inline-add input {
   flex: 1;
-  height: 40px;
+  height: 48px;
   border-radius: 12px;
   border: 1.5px solid var(--line);
   padding: 0 12px;
+  font-size: 16px;
 }
 
 .inline-add button {
@@ -643,7 +669,7 @@ video {
 
 .panel p {
   margin: 4px 0 0;
-  color: var(--muted);
+  color: var(--panel-copy);
   font-size: 12px;
 }
 
@@ -1078,7 +1104,7 @@ video {
   border: 0;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
   .column:not(.welcome-page):not(.profile-page) {
     width: min(calc(100% - 48px), 1200px);
     min-height: calc(100dvh - 48px);
@@ -1096,7 +1122,9 @@ video {
     box-shadow: 0 18px 56px rgb(23 37 28 / 10%);
     overflow: hidden;
   }
+}
 
+@media (min-width: 768px) {
   .status {
     display: none;
   }
@@ -1201,6 +1229,7 @@ video {
 
   .directory-screen .lede,
   .directory-screen .search,
+  .directory-screen .chips,
   .directory-screen .empty {
     grid-column: 1 / -1;
   }

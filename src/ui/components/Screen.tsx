@@ -28,6 +28,7 @@ export function Screen({
       id="main"
       className={className ? `column ${className}` : 'column'}
       data-testid="app-column"
+      tabIndex={-1}
     >
       <div className={tone === 'light' ? 'status light' : 'status'} aria-hidden="true">
         9:41
@@ -54,6 +55,7 @@ export function Screen({
 export function LoadingScreen() {
   return (
     <Screen>
+      <h1 className="sr">Opening Charms</h1>
       <p className="lede">Opening Charms…</p>
     </Screen>
   );

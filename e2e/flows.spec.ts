@@ -25,14 +25,18 @@ test('welcome matches the offer and stays a centred column', async ({ page }) =>
   await expect(page.getByText('Fresh from the farm,')).toBeVisible();
   await expect(page.getByText('straight to your shop.')).toBeVisible();
   await expect(page.getByText('Verified farmers and trusted buyers in one place.')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Browse farmers' })).toBeVisible();
   const box = await page.getByTestId('app-column').boundingBox();
-  expect(box?.width ?? 0).toBeLessThanOrEqual(412);
-  const axe = await new AxeBuilder({ page }).disableRules(['color-contrast']).analyze();
+  const width = page.viewportSize()?.width ?? 412;
+  if (width <= 412) {
+    expect(box?.width ?? 0).toBeLessThanOrEqual(412);
+  }
+  const axe = await new AxeBuilder({ page }).analyze();
   expect(axe.violations).toEqual([]);
 });
 
 test('phone layouts fit the viewport and desktop layouts expand', async ({ page }) => {
-  for (const width of [320, 375, 412]) {
+  for (const width of [320, 360, 390, 412]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto('/Chams/#/');
     await expect(page.getByRole('heading', { name: /Fresh from the farm/ })).toBeVisible();
@@ -44,7 +48,7 @@ test('phone layouts fit the viewport and desktop layouts expand', async ({ page 
     expect(mobile.scrollWidth).toBeLessThanOrEqual(width);
   }
 
-  for (const width of [768, 1024, 1280]) {
+  for (const width of [768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/Chams/#/');
     await expect(page.getByRole('heading', { name: /Fresh from the farm/ })).toBeVisible();
@@ -109,7 +113,7 @@ test('a farmer can submit documents and see the timeline', async ({ page }) => {
   await expect(page.getByText('This usually takes 1 to 2 working days.')).toBeVisible();
 });
 
-test('a buyer gets a recommendation and can open contact links', async ({ page }) => {
+test('a buyer gets a recommendation and seed contact stays demo-only', async ({ page }) => {
   await signUp(page, 'buyer');
   await page.getByLabel('Full name').fill('Chidi Okafor');
   await page.getByLabel('ID number').fill('12345678901');
@@ -117,14 +121,15 @@ test('a buyer gets a recommendation and can open contact links', async ({ page }
   await page.getByRole('button', { name: 'Create buyer account' }).click();
   await expect(page.getByRole('heading', { name: 'Recommended farmers' })).toBeVisible();
   await page.goto('/Chams/#/farmers');
+  await page.getByRole('button', { name: 'Tomatoes' }).click();
   await page.getByLabel('Search farmers').fill('Billy');
   await expect(page.getByRole('link', { name: /Billy Haruna/ })).toBeVisible();
   await page.getByRole('link', { name: /Billy Haruna/ }).click();
   await page.getByRole('link', { name: 'Contact farmer' }).click();
-  const whatsapp = page.getByRole('link', { name: 'WhatsApp' });
-  await expect(whatsapp).toHaveAttribute('href', /wa\.me\/234/);
-  await expect(whatsapp).toHaveAttribute('rel', /noopener/);
-  await expect(page.getByRole('link', { name: 'Call' })).toHaveAttribute('href', /^tel:\+234/);
+  await expect(page.getByText(/Demo only/)).toBeVisible();
+  await expect(page.getByRole('button', { name: /WhatsApp \(demo only\)/ })).toBeDisabled();
+  await expect(page.getByRole('button', { name: /Call \(demo only\)/ })).toBeDisabled();
+  await expect(page.getByText('+234 800 000 0000')).toBeVisible();
 });
 
 test('log in rejects a wrong password and reset clears the account', async ({ page }) => {

@@ -31,6 +31,22 @@ test('welcome matches the offer and stays a centred column', async ({ page }) =>
   expect(axe.violations).toEqual([]);
 });
 
+test('production CSP allows screen styles without inline styles', async ({ page }) => {
+  await page.goto('/Chams/#/signup');
+  await expect(page.getByRole('heading', { name: 'Create your account' })).toBeVisible();
+  await expect(page.locator('[style]')).toHaveCount(0);
+  const content = await page
+    .locator('meta[http-equiv="Content-Security-Policy"]')
+    .getAttribute('content');
+  expect(content).toContain("style-src 'self'");
+  expect(content).not.toContain("'unsafe-inline'");
+  expect(
+    await page
+      .locator('.column-footer.flush')
+      .evaluate((element) => getComputedStyle(element).paddingLeft),
+  ).toBe('0px');
+});
+
 test('a farmer can submit documents and see the timeline', async ({ page }) => {
   await signUp(page, 'farmer');
   await page.getByLabel('Full name').fill('Amina Yusuf');

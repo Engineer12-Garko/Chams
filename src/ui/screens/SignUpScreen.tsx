@@ -62,7 +62,7 @@ export function SignUpScreen() {
           <h2>Create your account</h2>
           <p>Use your phone number to get started.</p>
         </div>
-        <fieldset className="field" style={{ border: 0, padding: 0, margin: 0 }}>
+        <fieldset className="field role-field">
           <legend>I am joining as</legend>
           <div className="segment">
             <button
@@ -125,7 +125,7 @@ export function SignUpScreen() {
         </label>
         {errors.acceptedTerms ? <p className="error">{errors.acceptedTerms}</p> : null}
         {formError ? <FieldError>{formError}</FieldError> : null}
-        <div className="column-footer" style={{ paddingInline: 0 }}>
+        <div className="column-footer flush">
           <Button type="submit" disabled={busy}>
             {busy ? 'Sending…' : 'Send code'}
           </Button>

@@ -51,7 +51,7 @@ export function ForgotPasswordScreen() {
           error={error ?? undefined}
           onChange={(event) => setPhone(event.target.value)}
         />
-        <div className="column-footer" style={{ paddingInline: 0 }}>
+        <div className="column-footer flush">
           <Button type="submit" disabled={busy}>
             {busy ? 'Sending…' : 'Send code'}
           </Button>
@@ -138,7 +138,7 @@ export function ResetPasswordScreen() {
           onChange={(event) => setConfirm(event.target.value)}
         />
         {formError ? <FieldError>{formError}</FieldError> : null}
-        <div className="column-footer" style={{ paddingInline: 0 }}>
+        <div className="column-footer flush">
           <Button type="submit" disabled={busy}>
             {busy ? 'Saving…' : 'Save password'}
           </Button>
@@ -204,7 +204,7 @@ export function ResetDemoScreen() {
           the directory still has someone to call.
         </p>
       </div>
-      <div className="column-footer" style={{ paddingInline: 0 }}>
+      <div className="column-footer flush">
         <Button
           onClick={() => {
             resetDemo();

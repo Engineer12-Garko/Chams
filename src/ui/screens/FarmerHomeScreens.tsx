@@ -62,7 +62,7 @@ export function SubmittedScreen() {
         </li>
       </ol>
       <p className="note">We will text you when your profile is approved.</p>
-      <div className="column-footer" style={{ paddingInline: 0 }}>
+      <div className="column-footer flush">
         <Link to={`/farmers/demo:${account.id}`}>
           <Button>Preview my profile</Button>
         </Link>
@@ -104,7 +104,7 @@ export function FarmerHomeScreen() {
           </span>
         ))}
       </div>
-      <div className="column-footer" style={{ paddingInline: 0 }}>
+      <div className="column-footer flush">
         <Link to={`/farmers/demo:${account.id}`}>
           <Button>Preview my profile</Button>
         </Link>
@@ -120,7 +120,7 @@ export function FarmerHomeScreen() {
       <div className="tool-row">
         <Link to="/review">Reviewer desk</Link>
         <Link to="/reset-demo">Reset demo</Link>
-        <button type="button" className="ghost" style={{ position: 'static' }} onClick={signOut}>
+        <button type="button" className="ghost static" onClick={signOut}>
           Log out
         </button>
       </div>

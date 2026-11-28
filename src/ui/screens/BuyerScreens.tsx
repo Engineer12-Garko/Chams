@@ -149,7 +149,7 @@ export function BuyerDetailsScreen() {
           {errors.products ? <p className="error">{errors.products}</p> : null}
         </div>
         {formError ? <FieldError>{formError}</FieldError> : null}
-        <div className="column-footer" style={{ paddingInline: 0 }}>
+        <div className="column-footer flush">
           <Button type="submit">Create buyer account</Button>
         </div>
       </form>
@@ -187,7 +187,7 @@ export function BuyerHomeScreen() {
           <Chevron />
         </Link>
       ))}
-      <div className="column-footer" style={{ paddingInline: 0 }}>
+      <div className="column-footer flush">
         <Link to="/farmers">
           <Button>Search all farmers</Button>
         </Link>
@@ -195,7 +195,7 @@ export function BuyerHomeScreen() {
       <div className="tool-row">
         <Link to="/review">Reviewer desk</Link>
         <Link to="/reset-demo">Reset demo</Link>
-        <button type="button" className="ghost" style={{ position: 'static' }} onClick={signOut}>
+        <button type="button" className="ghost static" onClick={signOut}>
           Log out
         </button>
       </div>

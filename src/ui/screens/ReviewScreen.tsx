@@ -40,11 +40,11 @@ export function ReviewScreen() {
             {farmer.documents.length} document{farmer.documents.length === 1 ? '' : 's'},{' '}
             {farmer.photos.length} photo{farmer.photos.length === 1 ? '' : 's'}
           </p>
-          <p className="text-link" style={{ textAlign: 'left' }}>
+          <p className="text-link left">
             <Link to={`/farmers/demo:${farmer.accountId}`}>Open profile</Link>
           </p>
           {farmer.status === 'in_review' ? (
-            <div className="stack" style={{ marginTop: 12, gap: 8 }}>
+            <div className="stack review-actions">
               <Button
                 onClick={() => {
                   try {

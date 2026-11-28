@@ -187,7 +187,7 @@ export function FarmerDetailsScreen() {
           onChange={(event) => setNote(event.target.value)}
         />
         {formError ? <FieldError>{formError}</FieldError> : null}
-        <div className="column-footer" style={{ paddingInline: 0 }}>
+        <div className="column-footer flush">
           <Button type="submit">Continue</Button>
         </div>
       </form>

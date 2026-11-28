@@ -61,7 +61,7 @@ Zod schemas in `src/domain/schemas.ts` are the only definition of a valid phone,
 
 ## 5. Design tokens
 
-CSS variables in `src/ui/styles/tokens.css` copy the decoded paints, type scale, radii, and the 21px inset. The column is `min(100%, 412px)`, centred. A fake status time (`9:41`) is rendered because it is part of every frame; it is `aria-hidden` so it is not announced as the real time.
+CSS variables in `src/ui/styles/global.css` copy the decoded paints, type scale, radii, and the 21px inset. The column is `min(100%, 412px)`, centred. A fake status time (`9:41`) is rendered because it is part of every frame; it is `aria-hidden` so it is not announced as the real time.
 
 DM Sans is self-hosted with `@fontsource/dm-sans` so the production Content-Security-Policy does not need a font host.
 

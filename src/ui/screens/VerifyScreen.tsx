@@ -90,11 +90,10 @@ export function VerifyScreen() {
         <div className="lede">
           <h2>Enter the 6 digit code</h2>
           <p className="quiet-14">We sent a code to {phone}.</p>
-          <p className="text-link" style={{ textAlign: 'left' }}>
+          <p className="text-link left">
             <button
               type="button"
-              className="ghost"
-              style={{ position: 'static', height: 'auto', padding: 0 }}
+              className="ghost static plain"
               onClick={() => navigate(pending.intent === 'reset' ? '/forgot' : '/signup')}
             >
               Wrong number?
@@ -123,14 +122,13 @@ export function VerifyScreen() {
             />
           ))}
         </div>
-        <p className="text-link" style={{ marginTop: 18 }} aria-live="polite">
+        <p className="text-link spaced" aria-live="polite">
           {left > 0 ? (
             `Resend code in ${formatTimer(left)}`
           ) : (
             <button
               type="button"
-              className="ghost"
-              style={{ position: 'static' }}
+              className="ghost static"
               onClick={() => setTimerToken((token) => token + 1)}
             >
               Resend code
@@ -142,7 +140,7 @@ export function VerifyScreen() {
           <p>Check your signal, then tap Resend when the timer ends.</p>
         </div>
         {error ? <FieldError>{error}</FieldError> : null}
-        <div className="column-footer" style={{ paddingInline: 0 }}>
+        <div className="column-footer flush">
           <Button type="submit" disabled={busy}>
             {busy ? 'Checking…' : 'Verify and continue'}
           </Button>

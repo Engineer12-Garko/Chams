@@ -42,6 +42,7 @@ Out of scope: real SMS, visual pixel-diff of every vector, Lighthouse on every r
 | TC-21 | NFR-02                            | Unit  | Shared controls expose labels, alerts, and the resend clock                                     |
 | TC-22 | FR-06, FR-25                      | Unit  | Password reset and reviewer decisions follow the legal status moves                             |
 | TC-23 | —                                 | CI    | `npm run test:coverage` fails under 80% statements or 70% branches on the scoped folders        |
+| TC-24 | NFR-04                            | E2E   | Production CSP keeps styles working without inline style attributes                             |
 
 ## 3. Results
 
@@ -51,7 +52,7 @@ Recorded from the local run that produced this commit. CI on the pull request re
 | -------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Unit and integration | pass                                                           | 45 tests, 10 files (`npm test`)                                                                                                                                      |
 | Coverage             | 97.9% statements, 90.4% branches, 97.5% functions, 98.6% lines | Scoped to domain, services, data, hooks, shared components, and the error boundary. CI fails below 80% statements or 70% branches.                                   |
-| E2E                  | pass                                                           | 4 flow tests plus a screenshot pass, Chromium at 375px (`npm run test:e2e`)                                                                                          |
+| E2E                  | pass                                                           | 5 flow tests plus a screenshot pass, Chromium at 375px (`npm run test:e2e`)                                                                                          |
 | Lint                 | pass                                                           | `npm run lint`                                                                                                                                                       |
 | Typecheck            | pass                                                           | `npm run typecheck` (`strict: true`)                                                                                                                                 |
 | Lighthouse           | performance 99, accessibility 100, best-practices 96, SEO 100  | Welcome, headless Chromium, production preview. The remaining best-practices points are unused JavaScript from the route split and source maps, not a console error. |

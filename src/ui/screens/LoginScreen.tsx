@@ -64,11 +64,11 @@ export function LoginScreen() {
           error={errors.password}
           onChange={(event) => setPassword(event.target.value)}
         />
-        <p className="text-link" style={{ textAlign: 'right', marginTop: 12 }}>
+        <p className="text-link right">
           <Link to="/forgot">Forgot password?</Link>
         </p>
         {formError ? <FieldError>{formError}</FieldError> : null}
-        <div className="column-footer" style={{ paddingInline: 0 }}>
+        <div className="column-footer flush">
           <Button type="submit" disabled={busy}>
             {busy ? 'Checking…' : 'Log in'}
           </Button>

@@ -34,8 +34,8 @@
 | FR-30       | —            | `app/router.tsx`                                                             | TC-18                           |
 | NFR-01      | —            | `app/router.tsx` lazy routes                                                 | Build output                    |
 | NFR-02      | —            | `ui/components/*`                                                            | TC-11, TC-21, axe in E2E        |
-| NFR-03      | —            | `ui/styles/tokens.css`                                                       | TC-17                           |
-| NFR-04      | —            | `index.html` CSP, `domain/sanitize.ts`, `domain/files.ts`, `domain/phone.ts` | TC-05, TC-19, dependency audit  |
+| NFR-03      | —            | `ui/styles/global.css`                                                       | TC-17                           |
+| NFR-04      | —            | `index.html` CSP, `domain/sanitize.ts`, `domain/files.ts`, `domain/phone.ts` | TC-05, TC-19, TC-24, audit      |
 | NFR-05      | —            | `app/ErrorBoundary.tsx`, `hooks/useSession.tsx`                              | TC-09, TC-20, TC-21             |
 | NFR-06      | —            | `vite.config.ts` coverage thresholds                                         | TC-23, lint, typecheck          |
 | NFR-07      | —            | `vite.config.ts`                                                             | production build base `/Chams/` |

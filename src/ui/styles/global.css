@@ -156,6 +156,10 @@ video {
   gap: 16px;
 }
 
+.column-footer.flush {
+  padding-inline: 0;
+}
+
 .status {
   display: flex;
   align-items: center;
@@ -330,6 +334,19 @@ video {
   margin: 0;
 }
 
+.text-link.left {
+  text-align: left;
+}
+
+.text-link.right {
+  text-align: right;
+  margin-top: 12px;
+}
+
+.text-link.spaced {
+  margin-top: 18px;
+}
+
 .text-link a {
   font-weight: 700;
 }
@@ -338,6 +355,11 @@ video {
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+
+.stack.review-actions {
+  margin-top: 12px;
+  gap: 8px;
 }
 
 .lede {
@@ -365,6 +387,12 @@ video {
   flex-direction: column;
   gap: 6px;
   margin-top: 14px;
+}
+
+.field.role-field {
+  border: 0;
+  padding: 0;
+  margin: 0;
 }
 
 .field span,
@@ -434,6 +462,15 @@ video {
   color: var(--hero);
   font-size: 13px;
   font-weight: 700;
+}
+
+.ghost.static {
+  position: static;
+}
+
+.ghost.plain {
+  height: auto;
+  padding: 0;
 }
 
 .btn {
@@ -719,6 +756,10 @@ video {
   background: var(--surface);
   width: 100%;
   text-align: left;
+}
+
+.video-row.not-interactive {
+  cursor: default;
 }
 
 .video-mark {

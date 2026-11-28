@@ -121,7 +121,7 @@ export function ProfileScreen() {
             </div>
           ))}
         </div>
-        <div className="video-row" style={{ cursor: 'default' }}>
+        <div className="video-row not-interactive">
           <span className="video-mark">
             <PlayIcon />
           </span>
@@ -138,7 +138,7 @@ export function ProfileScreen() {
             {document}
           </p>
         ))}
-        <div className="column-footer" style={{ paddingInline: 0 }}>
+        <div className="column-footer flush">
           <Link to={`/farmers/${profile.id}/contact`}>
             <Button>Contact farmer</Button>
           </Link>
@@ -175,7 +175,7 @@ export function ContactScreen() {
         </p>
       </div>
       <p className="home-status">{message}</p>
-      <div className="column-footer" style={{ paddingInline: 0 }}>
+      <div className="column-footer flush">
         <a href={links.whatsapp} target="_blank" rel="noopener noreferrer">
           <Button>WhatsApp</Button>
         </a>

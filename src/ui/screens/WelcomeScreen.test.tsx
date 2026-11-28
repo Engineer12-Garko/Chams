@@ -16,5 +16,6 @@ describe('WelcomeScreen', () => {
     expect(screen.getByRole('link', { name: /I am a farmer/ })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /I am a buyer/ })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Log in' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Browse farmers' })).toBeInTheDocument();
   });
 });

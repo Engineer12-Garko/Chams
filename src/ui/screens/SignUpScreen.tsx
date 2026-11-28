@@ -1,4 +1,4 @@
-import { useState, type SyntheticEvent } from 'react';
+import { useId, useRef, useState, type SyntheticEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ZodError } from 'zod';
 
@@ -9,6 +9,7 @@ import { useSession } from '../../hooks/useSession';
 import { Button } from '../components/Button';
 import { Screen } from '../components/Screen';
 import { FieldError, PasswordField, TextField } from '../components/TextField';
+import { focusFirstInvalid } from '../focus';
 import { signupDraft } from '../signup-draft';
 
 export function SignUpScreen() {
@@ -16,6 +17,8 @@ export function SignUpScreen() {
   const location = useLocation();
   const { signUp } = useSession();
   const remembered = signupDraft.read();
+  const termsErrorId = useId();
+  const formRef = useRef<HTMLFormElement>(null);
   const stateRole = isRole((location.state as { role?: Role } | null)?.role)
     ? (location.state as { role: Role }).role
     : null;
@@ -38,6 +41,7 @@ export function SignUpScreen() {
     const parsed = signUpSchema.safeParse({ role, phone, password, confirm, acceptedTerms });
     if (!parsed.success) {
       setErrors(fieldErrors(parsed.error));
+      focusFirstInvalid(formRef.current);
       return;
     }
     setErrors({});
@@ -50,6 +54,7 @@ export function SignUpScreen() {
       if (error instanceof AppError && error.field) setErrors({ [error.field]: error.message });
       else if (error instanceof AppError || error instanceof ZodError) setFormError(error.message);
       else setFormError('Could not start sign up. Try again.');
+      focusFirstInvalid(formRef.current);
     } finally {
       setBusy(false);
     }
@@ -57,7 +62,7 @@ export function SignUpScreen() {
 
   return (
     <Screen title="Create account" onBack={() => navigate('/')}>
-      <form className="stack" onSubmit={(event) => void onSubmit(event)} noValidate>
+      <form ref={formRef} className="stack" onSubmit={(event) => void onSubmit(event)} noValidate>
         <div className="lede">
           <h2>Create your account</h2>
           <p>Use your phone number to get started.</p>
@@ -80,6 +85,7 @@ export function SignUpScreen() {
         <TextField
           label="Phone number"
           name="phone"
+          type="tel"
           inputMode="tel"
           autoComplete="tel"
           placeholder="+234 800 000 0000"
@@ -110,6 +116,8 @@ export function SignUpScreen() {
           <input
             type="checkbox"
             checked={acceptedTerms}
+            aria-invalid={errors.acceptedTerms ? true : undefined}
+            aria-describedby={errors.acceptedTerms ? termsErrorId : undefined}
             onChange={(event) => setAcceptedTerms(event.target.checked)}
           />
           <span>
@@ -123,7 +131,11 @@ export function SignUpScreen() {
             </Link>
           </span>
         </label>
-        {errors.acceptedTerms ? <p className="error">{errors.acceptedTerms}</p> : null}
+        {errors.acceptedTerms ? (
+          <p id={termsErrorId} className="error" role="alert">
+            {errors.acceptedTerms}
+          </p>
+        ) : null}
         {formError ? <FieldError>{formError}</FieldError> : null}
         <div className="column-footer flush">
           <Button type="submit" disabled={busy}>

@@ -10,16 +10,19 @@ import {
 } from '../../domain/produce';
 import { buyerDetailsSchema, fieldErrors } from '../../domain/schemas';
 import type { BuyerType } from '../../domain/types';
+import { useBackNavigation } from '../../hooks/useBackNavigation';
 import { useSession } from '../../hooks/useSession';
 import { recommend } from '../../services/catalog-service';
-import { Button } from '../components/Button';
+import { Button, buttonClassName } from '../components/Button';
 import { Chip, ProgressTrack } from '../components/Chip';
 import { Chevron } from '../components/Icons';
 import { Screen } from '../components/Screen';
 import { FieldError, TextField } from '../components/TextField';
+import { focusFirstInvalid } from '../focus';
 
 export function BuyerDetailsScreen() {
   const navigate = useNavigate();
+  const back = useBackNavigation('/buyer/home');
   const { ready, account, buyer, saveBuyer } = useSession();
   const [fullName, setFullName] = useState(buyer?.fullName ?? '');
   const [phone, setPhone] = useState(buyer?.phone ?? account?.phone ?? '');
@@ -30,7 +33,9 @@ export function BuyerDetailsScreen() {
   const [products, setProducts] = useState<string[]>(['Tomatoes', 'Rice', 'Eggs']);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
   const seeded = useRef(false);
+  const formRef = useRef<HTMLFormElement>(null);
 
   useLayoutEffect(() => {
     if (seeded.current || !account) return;
@@ -61,20 +66,23 @@ export function BuyerDetailsScreen() {
     });
     if (!parsed.success) {
       setErrors(fieldErrors(parsed.error));
+      focusFirstInvalid(formRef.current);
       return;
     }
+    setBusy(true);
     try {
       saveBuyer(parsed.data);
       void navigate('/buyer/home');
     } catch (error) {
       setFormError(error instanceof AppError ? error.message : 'Could not save your account.');
+      setBusy(false);
     }
   }
 
   return (
-    <Screen title="Buyer sign up" onBack={() => navigate(-1)}>
-      <form onSubmit={onSubmit} noValidate>
-        <ProgressTrack filled={1} label="Step 1 of 3, about you" />
+    <Screen title="Buyer sign up" onBack={back}>
+      <form ref={formRef} onSubmit={onSubmit} noValidate>
+        <ProgressTrack filled={1} label="About you" />
         <div className="lede">
           <h2>Tell us who you are</h2>
           <p>We use this to match you with the right farmers.</p>
@@ -91,7 +99,9 @@ export function BuyerDetailsScreen() {
         <TextField
           label="Phone number"
           name="phone"
+          type="tel"
           inputMode="tel"
+          autoComplete="tel"
           placeholder="+234 800 000 0000"
           value={phone}
           error={errors.phone}
@@ -150,7 +160,9 @@ export function BuyerDetailsScreen() {
         </div>
         {formError ? <FieldError>{formError}</FieldError> : null}
         <div className="column-footer flush">
-          <Button type="submit">Create buyer account</Button>
+          <Button type="submit" disabled={busy}>
+            {busy ? 'Saving…' : 'Create buyer account'}
+          </Button>
         </div>
       </form>
     </Screen>
@@ -188,8 +200,8 @@ export function BuyerHomeScreen() {
         </Link>
       ))}
       <div className="column-footer flush">
-        <Link to="/farmers">
-          <Button>Search all farmers</Button>
+        <Link className={buttonClassName()} to="/farmers">
+          Search all farmers
         </Link>
       </div>
       <div className="tool-row">

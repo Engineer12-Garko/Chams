@@ -1,4 +1,5 @@
 import { DOCUMENT_SLOTS, initials } from '../domain/produce';
+import { formatDuration } from '../domain/time';
 import type {
   AppSnapshot,
   CatalogueFarmer,
@@ -31,8 +32,7 @@ function fromProfile(profile: FarmerProfile): CatalogueFarmer {
     source: 'demo',
   };
   if (profile.video?.durationSeconds) {
-    const seconds = Math.round(profile.video.durationSeconds);
-    entry.videoLabel = `0:${String(seconds).padStart(2, '0')}`;
+    entry.videoLabel = formatDuration(profile.video.durationSeconds);
   }
   return entry;
 }

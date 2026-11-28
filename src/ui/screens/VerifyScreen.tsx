@@ -100,7 +100,7 @@ export function VerifyScreen() {
             </button>
           </p>
         </div>
-        <div className="otp">
+        <div className="otp" role="group" aria-label="Six digit code">
           {digits.map((digit, index) => (
             <input
               key={index}
@@ -110,6 +110,7 @@ export function VerifyScreen() {
               inputMode="numeric"
               autoComplete={index === 0 ? 'one-time-code' : 'off'}
               aria-label={`Digit ${index + 1}`}
+              aria-invalid={error ? true : undefined}
               maxLength={1}
               value={digit}
               onPaste={onPaste}
@@ -137,7 +138,10 @@ export function VerifyScreen() {
         </p>
         <div className="panel">
           <strong>Did not get a text?</strong>
-          <p>Check your signal, then tap Resend when the timer ends.</p>
+          <p>
+            In this demo any 6 digit code works. Check your signal, then tap Resend when the timer
+            ends.
+          </p>
         </div>
         {error ? <FieldError>{error}</FieldError> : null}
         <div className="column-footer flush">

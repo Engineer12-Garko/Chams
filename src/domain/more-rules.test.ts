@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { contactLinks, formatPhone, normalizePhone } from './phone';
+import { formatDuration } from './time';
 import { buyerTypeLabel, initials, toggleItem } from './produce';
 import {
   codeSchema,
@@ -29,6 +30,8 @@ describe('text, phone, and labels', () => {
     expect(contactLinks('+2348031112233', 'Hello\u0000 there').whatsapp).toContain('Hello%20there');
     expect(() => contactLinks('0800', 'Hello')).toThrow(/cannot be used/);
     expect(normalizePhone('not-a-phone')).toBeNull();
+    expect(formatDuration(8)).toBe('0:08');
+    expect(formatDuration(60)).toBe('1:00');
   });
 
   it('labels every buyer type and builds initials', () => {
@@ -90,5 +93,42 @@ describe('schema guards', () => {
     expect(isVerificationStatus('in_review')).toBe(true);
     expect(isVerificationStatus('live')).toBe(false);
     expect(snapshotSchema.safeParse({ accounts: [] }).success).toBe(false);
+  });
+
+  it('strips non-image preview URLs when reading media from storage', () => {
+    const parsed = snapshotSchema.safeParse({
+      accounts: [],
+      farmers: [
+        {
+          accountId: 'a1',
+          fullName: 'Amina',
+          phone: '+2348000000000',
+          email: 'a@b.c',
+          farmName: 'Farm',
+          about: 'About',
+          produce: ['Tomatoes'],
+          note: '',
+          status: 'documents',
+          rejectionReason: '',
+          documents: [],
+          photos: [
+            {
+              fileName: 'field.jpg',
+              mediaType: 'image/jpeg',
+              byteSize: 12,
+              previewUrl: 'javascript:alert(1)',
+            },
+          ],
+          location: 'Nigeria',
+        },
+      ],
+      buyers: [],
+      session: null,
+      pending: null,
+    });
+    expect(parsed.success).toBe(true);
+    if (parsed.success) {
+      expect(parsed.data.farmers[0]?.photos[0]?.previewUrl).toBeUndefined();
+    }
   });
 });

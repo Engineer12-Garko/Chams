@@ -1,12 +1,14 @@
-import { useState, type SyntheticEvent } from 'react';
+import { useRef, useState, type SyntheticEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 import { AppError } from '../../domain/errors';
 import { fieldErrors, loginSchema, passwordField, resetPasswordSchema } from '../../domain/schemas';
+import { useBackNavigation } from '../../hooks/useBackNavigation';
 import { useSession } from '../../hooks/useSession';
 import { Button } from '../components/Button';
 import { Screen } from '../components/Screen';
 import { FieldError, PasswordField, TextField } from '../components/TextField';
+import { focusFirstInvalid } from '../focus';
 
 export function ForgotPasswordScreen() {
   const navigate = useNavigate();
@@ -14,12 +16,14 @@ export function ForgotPasswordScreen() {
   const [phone, setPhone] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
 
   async function onSubmit(event: SyntheticEvent): Promise<void> {
     event.preventDefault();
     const parsed = loginSchema.shape.phone.safeParse(phone);
     if (!parsed.success) {
       setError(parsed.error.issues[0]?.message ?? 'Enter a phone number starting with +234.');
+      focusFirstInvalid(formRef.current);
       return;
     }
     setBusy(true);
@@ -29,6 +33,7 @@ export function ForgotPasswordScreen() {
       await navigate('/verify');
     } catch (caught) {
       setError(caught instanceof AppError ? caught.message : 'Could not start a reset.');
+      focusFirstInvalid(formRef.current);
     } finally {
       setBusy(false);
     }
@@ -36,7 +41,7 @@ export function ForgotPasswordScreen() {
 
   return (
     <Screen title="Forgot password" onBack={() => navigate('/login')}>
-      <form onSubmit={(event) => void onSubmit(event)} noValidate>
+      <form ref={formRef} onSubmit={(event) => void onSubmit(event)} noValidate>
         <div className="lede">
           <h2>Reset your password</h2>
           <p>We will check this number with a 6 digit code, then you can choose a new password.</p>
@@ -44,6 +49,7 @@ export function ForgotPasswordScreen() {
         <TextField
           label="Phone number"
           name="phone"
+          type="tel"
           inputMode="tel"
           autoComplete="tel"
           placeholder="+234 800 000 0000"
@@ -149,10 +155,10 @@ export function ResetPasswordScreen() {
 }
 
 export function LegalScreen({ kind }: { kind: 'terms' | 'privacy' }) {
-  const navigate = useNavigate();
+  const back = useBackNavigation('/signup');
   const title = kind === 'terms' ? 'Terms' : 'Privacy';
   return (
-    <Screen title={title} onBack={() => navigate(-1)}>
+    <Screen title={title} onBack={back}>
       {kind === 'terms' ? (
         <div className="lede">
           <h2>Terms of use</h2>
@@ -194,14 +200,15 @@ export function NotFoundScreen() {
 
 export function ResetDemoScreen() {
   const navigate = useNavigate();
+  const back = useBackNavigation('/');
   const { resetDemo } = useSession();
   return (
-    <Screen title="Reset demo" onBack={() => navigate(-1)}>
+    <Screen title="Reset demo" onBack={back}>
       <div className="lede">
         <h2>Clear this browser?</h2>
         <p>
           This removes accounts, passwords, and uploads you created here. The example farms stay so
-          the directory still has someone to call.
+          the directory still has someone to browse.
         </p>
       </div>
       <div className="column-footer flush">
@@ -213,7 +220,7 @@ export function ResetDemoScreen() {
         >
           Reset demo
         </Button>
-        <Button variant="secondary" onClick={() => navigate(-1)}>
+        <Button variant="secondary" onClick={back}>
           Cancel
         </Button>
       </div>

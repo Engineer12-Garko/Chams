@@ -5,14 +5,17 @@ import { AppError } from '../../domain/errors';
 import { FARMER_PRODUCE, toggleItem } from '../../domain/produce';
 import { farmerDetailsSchema, fieldErrors } from '../../domain/schemas';
 import { sanitizeText } from '../../domain/sanitize';
+import { useBackNavigation } from '../../hooks/useBackNavigation';
 import { useSession } from '../../hooks/useSession';
 import { Button } from '../components/Button';
 import { Chip, ProgressTrack } from '../components/Chip';
 import { Screen } from '../components/Screen';
 import { FieldError, TextField } from '../components/TextField';
+import { focusFirstInvalid } from '../focus';
 
 export function FarmerDetailsScreen() {
   const navigate = useNavigate();
+  const back = useBackNavigation('/farmer/home');
   const { ready, account, farmer, saveFarmer } = useSession();
   const [fullName, setFullName] = useState(farmer?.fullName ?? '');
   const [phone, setPhone] = useState(farmer?.phone ?? account?.phone ?? '');
@@ -25,7 +28,9 @@ export function FarmerDetailsScreen() {
   const [adding, setAdding] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
   const seeded = useRef(false);
+  const formRef = useRef<HTMLFormElement>(null);
 
   useLayoutEffect(() => {
     if (seeded.current || !account) return;
@@ -65,20 +70,23 @@ export function FarmerDetailsScreen() {
     });
     if (!parsed.success) {
       setErrors(fieldErrors(parsed.error));
+      focusFirstInvalid(formRef.current);
       return;
     }
     setErrors({});
+    setBusy(true);
     try {
       saveFarmer(parsed.data);
       void navigate('/farmer/documents');
     } catch (error) {
       setFormError(error instanceof AppError ? error.message : 'Could not save your farm.');
+      setBusy(false);
     }
   }
 
   return (
-    <Screen title="Farmer sign up" onBack={() => navigate(-1)}>
-      <form onSubmit={onSubmit} noValidate>
+    <Screen title="Farmer sign up" onBack={back}>
+      <form ref={formRef} onSubmit={onSubmit} noValidate>
         <ProgressTrack filled={1} label="Step 1 of 3, your details" />
         <div className="lede">
           <h2>Tell us about you and your farm</h2>
@@ -96,6 +104,7 @@ export function FarmerDetailsScreen() {
         <TextField
           label="Phone number"
           name="phone"
+          type="tel"
           inputMode="tel"
           autoComplete="tel"
           placeholder="+234 800 000 0000"
@@ -188,7 +197,9 @@ export function FarmerDetailsScreen() {
         />
         {formError ? <FieldError>{formError}</FieldError> : null}
         <div className="column-footer flush">
-          <Button type="submit">Continue</Button>
+          <Button type="submit" disabled={busy}>
+            {busy ? 'Saving…' : 'Continue'}
+          </Button>
         </div>
       </form>
     </Screen>

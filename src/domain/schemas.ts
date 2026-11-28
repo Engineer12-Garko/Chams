@@ -108,7 +108,11 @@ const mediaSchema = z.object({
   fileName: z.string().max(120),
   mediaType: z.string().max(80),
   byteSize: z.number().int().nonnegative(),
-  previewUrl: z.string().max(600_000).optional(),
+  previewUrl: z
+    .string()
+    .max(600_000)
+    .optional()
+    .transform((value) => (value && value.startsWith('data:image/') ? value : undefined)),
   durationSeconds: z.number().positive().max(60).optional(),
 });
 

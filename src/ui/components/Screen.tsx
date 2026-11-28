@@ -1,0 +1,48 @@
+import type { ReactNode } from 'react';
+
+import { BackIcon } from './Icons';
+
+type ScreenProps = {
+  children: ReactNode;
+  footer?: ReactNode;
+  title?: string;
+  onBack?: () => void;
+  tone?: 'plain' | 'light';
+};
+
+/**
+ * The 412px column shared by every screen. The status time is part of the
+ * Figma frames; it is hidden from assistive tech because it is not a live clock.
+ */
+export function Screen({ children, footer, title, onBack, tone = 'plain' }: ScreenProps) {
+  return (
+    <main id="main" className="column" data-testid="app-column">
+      <div className={tone === 'light' ? 'status light' : 'status'} aria-hidden="true">
+        9:41
+      </div>
+      {title ? (
+        <header className="topbar">
+          {onBack ? (
+            <button type="button" className="icon-button" onClick={onBack} aria-label="Back">
+              <BackIcon />
+            </button>
+          ) : (
+            <span />
+          )}
+          <h1>{title}</h1>
+          <span />
+        </header>
+      ) : null}
+      <div className="column-body">{children}</div>
+      {footer ? <div className="column-footer">{footer}</div> : null}
+    </main>
+  );
+}
+
+export function LoadingScreen() {
+  return (
+    <Screen>
+      <p className="lede">Opening Charms…</p>
+    </Screen>
+  );
+}

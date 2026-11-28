@@ -190,11 +190,12 @@ describe('farmer review and catalogue', () => {
     const view = viewProfile(approved, listed.at(-1)!.id);
     expect(view?.photos).toEqual(['data:image/jpeg,abc']);
     expect(view?.status).toBe('verified');
-    expect(viewProfile(approved, 'amina-yusuf')?.status).toBe('verified');
+    expect(viewProfile(approved, 'Billyaminu')?.status).toBe('verified');
     expect(viewProfile(approved, 'nope')).toBeUndefined();
     expect(viewProfile(approved, 'demo:missing')).toBeUndefined();
-    expect(searchFarmers(approved, '  ').length).toBeGreaterThan(3);
-    expect(searchFarmers(approved, 'Yusuf Family').length).toBeGreaterThan(0);
+    expect(catalogue(emptySnapshot())).toHaveLength(1);
+    expect(searchFarmers(approved, '  ')).toHaveLength(2);
+    expect(searchFarmers(approved, 'Billy Fields').length).toBeGreaterThan(0);
     expect(recommend(approved, []).length).toBeLessThanOrEqual(4);
     expect(recommend(approved, ['Not a crop'])[0]?.fullName).toBeTruthy();
   });

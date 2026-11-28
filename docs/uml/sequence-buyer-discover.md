@@ -12,10 +12,10 @@ sequenceDiagram
   Buyer->>Home: Open home
   Home->>Catalog: recommend(products)
   Catalog-->>Home: seeded farmers that overlap
-  Buyer->>Directory: Search "Kaduna"
+  Buyer->>Directory: Search "Billy"
   Directory->>Catalog: search(query)
   Catalog-->>Directory: matching farms
-  Buyer->>Profile: Open Yusuf Family Farm
+  Buyer->>Profile: Open Billy Fields
   Profile-->>Buyer: Bio, produce, documents checked
   Buyer->>Contact: Contact farmer
   Contact-->>Buyer: wa.me link and tel link

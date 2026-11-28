@@ -66,11 +66,11 @@ test('capture the designed screens', async ({ page }) => {
     await shot(page, 'submitted', width);
     await page.getByRole('link', { name: 'Preview my profile' }).click();
     await shot(page, 'profile-own', width);
-    await page.goto('/Chams/#/farmers/amina-yusuf');
-    await shot(page, 'profile-amina', width);
+    await page.goto('/Chams/#/farmers/Billyaminu');
+    await shot(page, 'profile-billy', width);
     await page.goto('/Chams/#/farmers');
     await shot(page, 'directory', width);
-    await page.goto('/Chams/#/farmers/amina-yusuf/contact');
+    await page.goto('/Chams/#/farmers/Billyaminu/contact');
     await shot(page, 'contact', width);
     await page.goto('/Chams/#/farmer/home');
     await shot(page, 'farmer-home', width);

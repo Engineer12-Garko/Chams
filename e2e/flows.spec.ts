@@ -58,14 +58,11 @@ test('phone layouts fit the viewport and desktop layouts expand', async ({ page 
 
     await page.goto('/Chams/#/farmers');
     await expect(page.getByRole('heading', { name: 'Find a farmer' })).toBeVisible();
-    const cards = await page.locator('.directory-screen .list-card').evaluateAll((elements) =>
-      elements.slice(0, 2).map((element) => {
-        const bounds = element.getBoundingClientRect();
-        return { x: bounds.x, y: bounds.y };
-      }),
-    );
-    expect(cards[1]?.x).toBeGreaterThan(cards[0]?.x ?? Infinity);
-    expect(cards[1]?.y).toBe(cards[0]?.y);
+    await expect(page.locator('.directory-screen .list-card')).toHaveCount(1);
+    const columnCount = await page
+      .locator('.directory-screen .column-body')
+      .evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(' ').length);
+    expect(columnCount).toBeGreaterThan(1);
   }
 });
 
@@ -120,9 +117,9 @@ test('a buyer gets a recommendation and can open contact links', async ({ page }
   await page.getByRole('button', { name: 'Create buyer account' }).click();
   await expect(page.getByRole('heading', { name: 'Recommended farmers' })).toBeVisible();
   await page.goto('/Chams/#/farmers');
-  await page.getByLabel('Search farmers').fill('Kaduna');
-  await expect(page.getByRole('link', { name: /Amina Yusuf/ })).toBeVisible();
-  await page.getByRole('link', { name: /Amina Yusuf/ }).click();
+  await page.getByLabel('Search farmers').fill('Billy');
+  await expect(page.getByRole('link', { name: /Billy Haruna/ })).toBeVisible();
+  await page.getByRole('link', { name: /Billy Haruna/ }).click();
   await page.getByRole('link', { name: 'Contact farmer' }).click();
   const whatsapp = page.getByRole('link', { name: 'WhatsApp' });
   await expect(whatsapp).toHaveAttribute('href', /wa\.me\/234/);

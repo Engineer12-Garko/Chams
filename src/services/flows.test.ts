@@ -39,13 +39,13 @@ describe('auth and catalogue', () => {
     expect(repo.load().accounts).toHaveLength(0);
   });
 
-  it('finds Kaduna and recommends eggs', () => {
-    expect(searchFarmers(emptySnapshot(), 'kaduna').map((farm) => farm.farmName)).toContain(
-      'Yusuf Family Farm',
+  it('finds Katsina and recommends tomatoes', () => {
+    expect(searchFarmers(emptySnapshot(), 'Katsina').map((farm) => farm.farmName)).toContain(
+      'Billy Fields',
     );
     expect(searchFarmers(emptySnapshot(), 'zzzz')).toHaveLength(0);
-    const eggs = recommend(emptySnapshot(), ['Eggs']);
-    expect(eggs.some((farm) => farm.produce.includes('Eggs'))).toBe(true);
+    const tomatoes = recommend(emptySnapshot(), ['Tomatoes']);
+    expect(tomatoes.some((farm) => farm.produce.includes('Tomatoes'))).toBe(true);
   });
 
   it('submits a farm only with required documents and a photo', async () => {

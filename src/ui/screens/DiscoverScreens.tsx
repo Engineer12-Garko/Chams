@@ -24,7 +24,7 @@ export function DirectoryScreen() {
       <div className="search">
         <input
           aria-label="Search farmers"
-          placeholder="Kaduna, tomatoes, Yusuf…"
+          placeholder="Katsina, tomatoes, Billy…"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />

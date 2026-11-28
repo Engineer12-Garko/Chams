@@ -94,5 +94,5 @@ Farmer-details inputs on the nested 390 frame are 350 × 48, radius 10. The impl
 | Farmer details   | Name, phone, email, farm, about, produce, note        |
 | farmer documents | Five document slots, photos, video, Submit for review |
 | submitted        | Timeline, 1 to 2 working days, Preview, Back to home  |
-| farmer profile   | Amina Yusuf, Yusuf Family Farm, Kaduna                |
+| farmer profile   | Billy Haruna, Billy Fields, Katsina                   |
 | Buyer details    | Identity, addresses, buyer type, product chips        |

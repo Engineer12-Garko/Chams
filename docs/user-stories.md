@@ -87,9 +87,9 @@ As a buyer, I want to search farms, so I can find someone who sells what I need.
 
 **FR-22, FR-23**
 
-- Given the directory, when I search “Kaduna”, then Yusuf Family Farm is listed.
+- Given the directory, when I search “Billy”, then Billy Fields is listed.
 - Given the directory, when I search for a nonsense string, then I see an empty state and no broken layout.
-- Given buyer home, when my interests include Eggs, then a farmer who sells eggs is recommended.
+- Given buyer home, when my interests include Tomatoes, then a farmer who sells tomatoes is recommended.
 
 ### US-10 Contact a farmer
 
@@ -97,7 +97,7 @@ As a buyer, I want to reach a farmer on WhatsApp or by phone, so I can ask about
 
 **FR-18, FR-19**
 
-- Given Amina Yusuf’s profile, when I press “Contact farmer”, then I can open WhatsApp and a `tel:` link for her number.
+- Given Billy Haruna’s profile, when I press “Contact farmer”, then I can open WhatsApp and a `tel:` link for his number.
 - Given those links, when I inspect them, then the host is `wa.me` or the `tel` scheme, and a new tab is marked `noopener`.
 
 ## Reviewer

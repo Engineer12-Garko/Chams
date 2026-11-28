@@ -42,7 +42,20 @@ export default defineConfig(({ mode }) => ({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json-summary'],
-      include: ['src/domain/**', 'src/services/**', 'src/data/**'],
+      include: [
+        'src/domain/**/*.ts',
+        'src/services/**/*.ts',
+        'src/data/**/*.ts',
+        'src/hooks/**/*.{ts,tsx}',
+        'src/ui/components/**/*.tsx',
+        'src/app/ErrorBoundary.tsx',
+      ],
+      thresholds: {
+        statements: 80,
+        branches: 70,
+        functions: 80,
+        lines: 80,
+      },
     },
   },
 }));

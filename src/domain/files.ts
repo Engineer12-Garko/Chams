@@ -1,4 +1,5 @@
 import { AppError } from './errors';
+import { sanitizeText } from './sanitize';
 import type { MediaRecord } from './types';
 
 const DOCUMENT_TYPES = new Set(['application/pdf', 'image/jpeg', 'image/png']);
@@ -29,7 +30,7 @@ function typeMessage(kind: UploadKind): string {
 
 /**
  * Check type and size before any preview is created.
- * Duration is checked by the caller for video, because that needs a DOM element.
+ * `toMediaRecord` also checks video length, which needs a DOM element.
  */
 export function assertFileAllowed(file: File, kind: UploadKind): void {
   if (!allowed(kind, file.type)) {
@@ -86,11 +87,18 @@ export function videoDuration(file: File): Promise<number> {
   });
 }
 
+/** Drop directories and control characters so a chosen name cannot impersonate a path. */
+export function safeFileName(name: string): string {
+  const base = name.split(/[/\\]/).pop() ?? '';
+  const clean = sanitizeText(base, 120);
+  return clean.length > 0 ? clean : 'upload';
+}
+
 export async function toMediaRecord(file: File, kind: UploadKind): Promise<MediaRecord> {
   assertFileAllowed(file, kind);
   const previewUrl = await readPreview(file);
   const record: MediaRecord = {
-    fileName: file.name.slice(0, 120),
+    fileName: safeFileName(file.name),
     mediaType: file.type,
     byteSize: file.size,
   };

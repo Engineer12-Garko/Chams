@@ -54,8 +54,8 @@ export function submitFarmer(snapshot: AppSnapshot, submission: FarmerSubmission
     (slot) => slot.required && !submission.documents.some((document) => document.slot === slot.id),
   );
   if (missing.length > 0) {
-    const first = missing[0];
-    throw new AppError(`Add ${first ? first.title : 'the required documents'} before you submit.`);
+    const titles = missing.map((slot) => slot.title).join(', ');
+    throw new AppError(`Add ${titles} before you submit.`);
   }
   if (submission.photos.length < 1) {
     throw new AppError('Add at least one farm photo.');

@@ -2,7 +2,12 @@ import { useLayoutEffect, useRef, useState, type SyntheticEvent } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 
 import { AppError } from '../../domain/errors';
-import { BUYER_PRODUCTS, BUYER_TYPE_OPTIONS, buyerTypeLabel } from '../../domain/produce';
+import {
+  BUYER_PRODUCTS,
+  BUYER_TYPE_OPTIONS,
+  buyerTypeLabel,
+  toggleItem,
+} from '../../domain/produce';
 import { buyerDetailsSchema, fieldErrors } from '../../domain/schemas';
 import type { BuyerType } from '../../domain/types';
 import { useSession } from '../../hooks/useSession';
@@ -12,10 +17,6 @@ import { Chip, ProgressTrack } from '../components/Chip';
 import { Chevron } from '../components/Icons';
 import { Screen } from '../components/Screen';
 import { FieldError, TextField } from '../components/TextField';
-
-function toggle(list: string[], value: string): string[] {
-  return list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
-}
 
 export function BuyerDetailsScreen() {
   const navigate = useNavigate();
@@ -141,7 +142,7 @@ export function BuyerDetailsScreen() {
                 key={item}
                 label={item}
                 pressed={products.includes(item)}
-                onToggle={() => setProducts((current) => toggle(current, item))}
+                onToggle={() => setProducts((current) => toggleItem(current, item))}
               />
             ))}
           </div>

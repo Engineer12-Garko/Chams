@@ -8,7 +8,7 @@ import type {
 import { SEED_FARMERS } from '../data/seed';
 
 export type ProfileView = CatalogueFarmer & {
-  status: VerificationStatus | 'verified';
+  status: VerificationStatus;
   photos: string[];
   rejectionReason: string;
 };

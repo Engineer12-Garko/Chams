@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState, type SyntheticEvent } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 
 import { AppError } from '../../domain/errors';
-import { FARMER_PRODUCE } from '../../domain/produce';
+import { FARMER_PRODUCE, toggleItem } from '../../domain/produce';
 import { farmerDetailsSchema, fieldErrors } from '../../domain/schemas';
 import { sanitizeText } from '../../domain/sanitize';
 import { useSession } from '../../hooks/useSession';
@@ -10,10 +10,6 @@ import { Button } from '../components/Button';
 import { Chip, ProgressTrack } from '../components/Chip';
 import { Screen } from '../components/Screen';
 import { FieldError, TextField } from '../components/TextField';
-
-function toggle(list: string[], value: string): string[] {
-  return list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
-}
 
 export function FarmerDetailsScreen() {
   const navigate = useNavigate();
@@ -144,7 +140,7 @@ export function FarmerDetailsScreen() {
                 key={item}
                 label={item}
                 pressed={produce.includes(item)}
-                onToggle={() => setProduce((current) => toggle(current, item))}
+                onToggle={() => setProduce((current) => toggleItem(current, item))}
               />
             ))}
             {extras.map((item) => (
@@ -152,7 +148,7 @@ export function FarmerDetailsScreen() {
                 key={item}
                 label={item}
                 pressed
-                onToggle={() => setProduce((current) => toggle(current, item))}
+                onToggle={() => setProduce((current) => toggleItem(current, item))}
               />
             ))}
             <button type="button" className="chip" onClick={() => setAdding(true)}>
@@ -171,7 +167,7 @@ export function FarmerDetailsScreen() {
                 type="button"
                 onClick={() => {
                   const name = sanitizeText(custom, 30);
-                  if (name.length >= 2) setProduce((current) => toggle(current, name));
+                  if (name.length >= 2) setProduce((current) => toggleItem(current, name));
                   setCustom('');
                   setAdding(false);
                 }}

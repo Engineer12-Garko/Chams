@@ -161,11 +161,15 @@ export function SessionProvider({
         try {
           repo.reset();
         } catch (error) {
+          // Leave the in-memory snapshot alone. Clearing it while storage still
+          // holds the old document would make the next reload look like a failed wipe.
           setWarning(error instanceof StorageError ? error.message : 'Could not reset saved data.');
+          return;
         }
         const blank = emptySnapshot();
         snapshotRef.current = blank;
         setSnapshot(blank);
+        setWarning(null);
       },
     };
   }, [commit, ready, repo, snapshot, warning]);

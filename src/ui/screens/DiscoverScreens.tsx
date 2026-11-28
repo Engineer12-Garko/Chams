@@ -113,7 +113,11 @@ export function ProfileScreen() {
         <div className="photos">
           {tiles.slice(0, 3).map((src, index) => (
             <div key={`${src}-${index}`} className="photo filled">
-              {src ? <img src={src} alt={`${profile.farmName}, ${index + 1}`} /> : <span>Farm photo</span>}
+              {src ? (
+                <img src={src} alt={`${profile.farmName}, ${index + 1}`} />
+              ) : (
+                <span>Farm photo</span>
+              )}
             </div>
           ))}
         </div>

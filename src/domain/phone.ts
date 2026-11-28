@@ -1,3 +1,4 @@
+import { AppError } from './errors';
 import { sanitizeText } from './sanitize';
 
 /** Nigerian mobile numbers, stored as E.164 (`+234` and 10 digits). */
@@ -27,6 +28,11 @@ export function formatPhone(e164: string): string {
  */
 export function contactLinks(phone: string, message: string): { whatsapp: string; tel: string } {
   const digits = phone.replace(/\D/g, '');
+  // Only a stored Nigerian number may become an outbound link. Anything else
+  // would let a crafted profile open an arbitrary wa.me path.
+  if (!/^234\d{10}$/.test(digits)) {
+    throw new AppError('That phone number cannot be used for contact.');
+  }
   const text = encodeURIComponent(sanitizeText(message, 300));
   return {
     whatsapp: `https://wa.me/${digits}?text=${text}`,
